@@ -1,0 +1,9 @@
+/runs/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+/data/        # downloaded data sets at the top level only; src/dllabs/data/ is code and must be tracked
+
+# your own work: never part of the course's files
+/my_lab/

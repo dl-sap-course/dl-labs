@@ -1,0 +1,133 @@
+{
+ "warmup": {
+  "answers": [
+   -0.538,
+   0.269,
+   0.5,
+   1.5
+  ],
+  "tolerance": [
+   0.01,
+   0.01,
+   0,
+   0
+  ],
+  "explain": "The gradient is `(p - 1) w = (0.73 - 1) (2, -1) = (-0.54, 0.27)`. Raising the loss means moving each input by 0.5 along the sign of its entry: `x = (1 - 0.5, 1 + 0.5) = (0.5, 1.5)`. Then `w · x = -0.5` and `p = sigmoid(-0.5) = 0.38`: the decision has flipped.",
+  "guide": [
+   "The loss is `-log p` and the label is 1, so `y = 1`: compute `p - y` first.",
+   "Multiply that number by each entry of `w = (2, -1)`. One entry comes out negative, one positive.",
+   "A negative entry means the loss grows when that input goes down: move it by -0.5. A positive entry: +0.5."
+  ]
+ },
+ "report": {
+  "explain": "More at both: one step leaves 79.9% at 0.1 and 36.6% at 0.2, against the lecture's 68% and 17%, although the lab's classifier is less accurate on clean digits (96.2% against 99%). The whole curve: 96.2 / 94.5 / 90.9 / 79.9 / 60.1 / 36.6 / 5.8% at budgets 0 / 0.02 / 0.05 / 0.1 / 0.15 / 0.2 / 0.3. Two classifiers retrained with other seeds keep 74 to 76% and 24 to 29%: more, again. The two differ in training length (400 steps against 3 epochs), architecture, data and optimiser; which of these explains the gap is not settled here. Ten steps leave fewer right, as Lecture 9.4 says, and gain most at the larger budget: 7.8 points at 0.1 (79.9 to 72.1%) against 30.6 at 0.2 (36.6 to 6.0%); on the two other seeds 8 to 10 points at 0.1 (module M9's runs). One step is the best move only where the loss is close to linear, and over a wider ball it bends more, so the one step's guess misses more. The report should name the attack: one step leaves 36.6% at 0.2, ten steps leave 6.0% (twenty and forty steps 4.9%). A report needs the attack, its number of steps and step size, a check that several steps beat one, and a check that doubling the steps changes nothing more (Carlini et al., 2019). Against a defended model add random restarts, more steps with a smaller step size, and a transfer attack crafted on another model."
+ },
+ "confident_set": {
+  "explain": "Most on one class: a plain grey image is called a 1 with 99.6%. Nothing in training asked the network to be unsure away from the digits, and logits a few units apart already give a confident softmax (5 above nine others gives 94%). The images are far from digits, as on the lecture's slide: noise is called a 3 with 100% confidence, a grey blob with 97%. The set of images the classifier is confident about is far larger than the set of real digits."
+ },
+ "leak_by_hand": {
+  "answers": [
+   3,
+   1,
+   4
+  ],
+  "tolerance": [
+   0,
+   0,
+   0
+  ],
+  "explain": "Divide the row by `δ_1 = 0.2`: `x = (3, 1, 4)`. With cross-entropy the only negative entry of `p - onehot(label)` is the true class, so the last layer's bias gradient gives the label away."
+ },
+ "batch_formula": {
+  "explain": "With a batch, the weight and bias gradients of the first layer are sums over the examples (Lecture 4 notes, §3.3): row `i` is the sum of `δ_i x` over the batch, and the bias entry the sum of `δ_i`. Their ratio is a weighted mixture of every image that moved unit `i`. With the sigmoid every unit responds to every image, so no row belongs to one image alone; the attacker must instead search for images whose gradient matches the shared one."
+ },
+ "knobs_q": {
+  "explain": "Of the four settings, only the batch size breaks this attack: batch 32 with repeated labels stays at 10 dB and 0% recognisable after 12,000 steps. Repeated labels (50% at 600 steps, 100% at 12,000) and unknown labels (0%, then 100%) only slow it down; ReLU recovers 100% at 600 steps already. A pair that stopped at 600 steps would report two settings as protective that are not. The share counts images above 20 dB, a threshold the script chose: digits at 14 to 15 dB can still be read, so look at `recovered.png` before calling an image safe."
+ },
+ "penalty_by_hand": {
+  "answers": [
+   288
+  ],
+  "tolerance": [
+   0
+  ],
+  "explain": "`(9 x^4)' = 36 x^3`, which is 288 at `x = 2`. To descend on a penalty built from a derivative, the optimiser needs the derivative of that derivative."
+ },
+ "diagnosis": {
+  "explain": "Flaw 1: the input gradient is computed with `retain_graph=True` but without `create_graph=True`, so the penalty is a constant as far as the optimiser can tell (print `penalty.requires_grad`). Flaw 2: the gradient of the batch mean divides each example's gradient by 64 and the penalty by 4,096 (compare its size with the loss); sum the loss over the batch before differentiating. A pair who notices that flaw 2 only rescales the weight (by 1/64², so `--weight 40960` at batch 64 gives the same training) has seen it correctly; it is still a flaw, because the penalty then changes with the batch size and is not the per-example quantity of the theory note. A pair who fixed only flaw 1 will also see the two runs differ: ask for both flaws before moving on."
+ },
+ "defence": {
+  "explain": "Judged with ten steps at 0.2: weight 10 keeps 39%, against 6% undefended (39 to 41% against 3 to 6% on three seeds). One step shows less of the gain: 60% against 37%. At weight 10 it costs clean accuracy, 3.7 points here (96.2 to 92.5%), the price Lecture 9.4 names for adversarial training; at weight 1 there is none (96.7%), and little robustness either (11.6% under ten steps at 0.2). A trade-off, and no guarantee against other attacks. Before believing it, run what Part 1's audit asks for and more: random restarts, more steps with a smaller step size, and a transfer attack crafted on the undefended classifier. A penalty that flattens the loss near each image is exactly the case where gradient attacks started at the clean image do worse than they could (Athalye, Carlini and Wagner, 2018), so ten-step PGD from the clean image gives an upper bound on the robust accuracy, not the robust accuracy."
+ },
+ "one_example": {
+  "explain": "How much the model disagrees with it: 82% of the 136 top suspects have a wrong label, against 5% at random."
+ },
+ "loss_vs_gradient": {
+  "explain": "The loss alone finds more: 92% of the top suspects against 82% for the gradient. The loss is `-log p_y`. The output-layer gradient has norm `|p - onehot(y)| |h|`, and `|p - onehot(y)|^2 = (1 - p_y)^2 + Σ_(k ≠ y) p_k^2`. The sum is largest, `(1 - p_y)^2`, when the rest of the probability sits on one other class, and smallest, `(1 - p_y)^2 / 9`, when it is spread evenly over the nine: so `|p - onehot(y)|` lies between `sqrt(10/9) (1 - p_y)`, about 1.05 times `1 - p_y`, and `sqrt(2) (1 - p_y)`, the dashed and the solid line of the figure. Both it and the loss grow as `p_y` falls, so the two lists share 114 of their 136 examples. The size of the features is not tied to the given label, so it mostly adds noise to the gradient's ranking (atypical examples, which mislabelled ones often are, can have unusual features, so it is not pure noise).",
+  "guide": [
+   "Read the last lines of the output: two shares of the top suspects, one per ranking.",
+   "In the figure, the solid and the dashed line are the two extreme ways of spreading the rest of the probability. Each is a straight line: what multiple of `1 - p_y` is each?",
+   "Both `|p - onehot(y)|` and `-log p_y` grow as `p_y` falls. What is left in the gradient's norm that has nothing to do with the label?"
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`∂L/∂W_ij = δ_i x_j` and `∂L/∂b_i = δ_i`.",
+   "Their ratio is `x_j`, for any row `i` with `δ_i` not zero: the input, exactly, whatever the rest of the network. With a batch the gradients are sums over the examples, and the ratio mixes them.",
+   "`∂(-log p)/∂x = -(1 / p) p (1 - p) w = (p - 1) w`, using `sigmoid' = p (1 - p)`. With label `y` in general: `(p - y) w`."
+  ]
+ },
+ "closing": {
+  "answers": "dcabc"
+ },
+ "warmup_corner": {
+  "explain": "Yes, for every ε. The loss `-log sigmoid(w · x)` depends on `x` only through `w · x` and grows as `w · x` falls, so the worst point of the square is where `w · x` is smallest. `w · x` is linear, and a linear function takes its smallest value on a square at a corner: the one that moves each input against the sign of its weight, `x - ε sign(w)`, which is `x + ε sign(∇_x L)` because `∇_x L = (p - 1) w` has the opposite signs of `w`. There `w · x` falls by `ε (|2| + |-1|) = 3ε`, from 1 to `1 - 3ε`; the prediction changes (`p` below 0.5) once `1 - 3ε < 0`, that is for ε above 1/3. A network is not linear in its input, and then the corner of the signs need not be the worst point: Part 1 asks what ten smaller steps find.",
+  "guide": [
+   "The loss depends on `x` only through one number. Which?",
+   "Does that number go up or down when the loss goes up?",
+   "That number is a linear function of `x`. Where in a square does a linear function take its smallest value? How much does it fall, per unit of ε, when each input moves against the sign of its weight?"
+  ]
+ },
+ "mixed": {
+  "explain": "With both values of `δ` positive the recipe returns a weighted average of the two images, `δ_A / (δ_A + δ_B)` of A plus `δ_B / (δ_A + δ_B)` of B: a blend, neither image. With 0.6 and -0.6 the bias gradient is 0 and nothing can be divided by it; close to that, the blend has huge weights of opposite sign and pixel values far outside [0, 1]. The values of `δ` of the examples differ: an example the network gets badly wrong has a large `p - onehot(label)`, so the blend shows most of it. In the attacked network each of the 128 hidden units gives its own blend of the same 8 images, with other weights; the optimisation of the attacker is what untangles them.",
+  "guide": [
+   "Write the row as `δ_A A + δ_B B` and the bias gradient as `δ_A + δ_B`. Divide.",
+   "The two coefficients of the result add up to 1. What is a sum of images with such coefficients?",
+   "For a badly classified example, is `p - onehot(label)` large or small?"
+  ]
+ },
+ "my_attack_why": {
+  "explain": "Without the clip to [0, 1] the attack leaves about 51% of the digits right at budget 0.1, against 72% for the lab's ten steps, and its pixels run from -0.1 to 1.1. A pixel below 0 or above 1 is darker than black or brighter than white: no test image can contain it, so the extra errors come from images outside the threat model, not from a better search. A report of attacked accuracy has to state the threat model: the budget, the norm (here every pixel by at most the budget), the range of valid pixels, and the attack (steps and step size); without them two numbers cannot be compared. With both lines your attack is the lab's to the digit: the same start (the original image), the same ten steps of budget / 4 along the sign of the same gradient and the same projection, and nothing random, so the same images come out.",
+  "guide": [
+   "Look at the checker's line about valid pixels when the clip is missing: from what to what do the pixels go?",
+   "What would a pixel of value 1.1 be on a screen, or in a photograph?",
+   "Two papers report 50% and 70% under attack at the same budget. Which settings would you need to know before comparing them?",
+   "Is anything in your attack, or in the lab's, random?"
+  ]
+ },
+ "stronger_bound": {
+  "explain": "Measured on the 1,000 digits: 40 steps of budget / 10 climbing the margin leave 70.3% right at 0.1 and 4.0% at 0.2 (lab's ten steps: 72.1% and 6.0%); five starts of 20 steps, four of them random, leave 71.1% and 2.8%. The upper bound moves down by one or two points at 0.1 and by two to three at 0.2: at 0.1 the ten steps had already found almost everything these attacks find, at 0.2 they had left more. No attack can say how far the bound still is from the truth: a stronger one might always exist. To know the accuracy under every change within the budget you need a lower bound as well, a proof that a digit cannot be broken: a certificate (module M9, and the coding challenge).",
+  "guide": [
+   "Compare your accuracies with the lab's at each budget: how many points lower?",
+   "If a much stronger attack found nothing more, would that prove that nothing more exists?",
+   "What kind of statement would say 'no change within the budget breaks this digit'?"
+  ]
+ },
+ "bounds_gap": {
+  "explain": "On the 200 digits of the checker the attack leaves 96.0, 95.5, 94.5 and 90.0% right at budgets 0.005, 0.01, 0.02 and 0.05, and interval bounds compared logit by logit certify 89.0, 68.5, 23.0 and 0.0%. The columns are furthest apart at 0.05: 90 points. The table alone cannot say whether the truth is near the top or the bottom: either the classifier has bad images the attack misses, or the boxes have grown so wide through the layers that they prove nothing. A tighter bound (the next page), an exact verifier (which solves for the worst image inside the box, at a much higher cost), or a stronger attack would narrow it from one side. The classifier trained with the bound in its loss (M9) shows that the bound can be tight for a network made for it.",
+  "guide": [
+   "Read the two columns at each budget. Where is the difference largest?",
+   "The truth lies between the columns. What would have to be true for it to be near the attack's number? Near the certificate's?",
+   "What could move the lower column up without changing the network?"
+  ]
+ },
+ "certify_report": {
+  "explain": "With the bound on the margins the shipped classifier is certified on 91.5, 84.0, 52.0 and 0.0% of the 200 digits at 0.005, 0.01, 0.02 and 0.05, against 89.0, 68.5, 23.0 and 0.0% when the logits are bounded one by one: more than twice as many at 0.02. The classifier trained with the bound is certified on 96.5, 95.5, 95.0 and 95.0%, against 96.5, 96.5, 95.0 and 95.0% left by the attack: for it, the two bounds almost meet, so its robust accuracy is known to within a point or so. A test can only catch a false certificate, by finding an image that breaks it; it cannot show a certificate is right, which takes a proof that the bound holds for every image in the box (here, the argument that each layer's box holds every output). A paper reporting certified accuracy should state the threat model (budget, norm, range of pixels), how the bound is computed (interval bounds, on the logits or on the margins, or another method), and the clean accuracy of the same network.",
+  "guide": [
+   "Compare your certify column with the earlier one at 0.02.",
+   "For the classifier trained with the bound, how far apart are the attack's column and the certificate's?",
+   "The checker found no broken certified digit. Could it have missed one?",
+   "What would you need to know to reproduce a certified accuracy from a paper?"
+  ]
+ }
+}

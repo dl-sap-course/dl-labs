@@ -1,0 +1,31 @@
+[project]
+name = "dllabs"
+version = "0.1.0"
+description = "Lab experiments for the Deep Learning course (ACSAI, Sapienza)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Few dependencies, with minimum versions and no upper pins: Colab and most laptops already have a
+# working PyTorch, and exact pins are what broke past years' notebooks. Tested combinations are
+# listed in CONVENTIONS.md.
+dependencies = ["torch>=2.2", "numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+vision = ["torchvision"]     # only for one optional module of "Gradients beyond training" (a pretrained image network)
+
+[project.scripts]
+dllabs = "dllabs.tools.guide:main"      # after the one-time setup, `dllabs` opens the list of all the labs
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+# the interface libraries of the guided slides (Bootstrap, KaTeX, markdown-it, highlight.js, Chart.js), shipped so that the slides work offline
+dllabs = ["tools/guide_assets/*", "tools/guide_assets/fonts/*", "tools/guide_assets/licenses/*"]

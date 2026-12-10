@@ -1,0 +1,589 @@
+{
+ "a4ea9ae731@0": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.0,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.962,
+   "seconds": 1.3
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0"
+  },
+  "folder": "a4ea9ae731_0",
+  "seed": 0
+ },
+ "a4ea9ae731@0.02": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.02",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.02,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.945,
+   "seconds": 1.3
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.02"
+  },
+  "folder": "a4ea9ae731_0.02",
+  "seed": 0
+ },
+ "a4ea9ae731@0.05": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.05",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.05,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.909,
+   "seconds": 1.8
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.05"
+  },
+  "folder": "a4ea9ae731_0.05",
+  "seed": 0
+ },
+ "a4ea9ae731@0.1": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.1",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.1,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.799,
+   "seconds": 1.1
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.1"
+  },
+  "folder": "a4ea9ae731_0.1",
+  "seed": 0
+ },
+ "a4ea9ae731@0.15": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.15",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.15,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.601,
+   "seconds": 1.6
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.15"
+  },
+  "folder": "a4ea9ae731_0.15",
+  "seed": 0
+ },
+ "a4ea9ae731@0.2": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.2",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.2,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.366,
+   "seconds": 1.9
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.2"
+  },
+  "folder": "a4ea9ae731_0.2",
+  "seed": 0
+ },
+ "a4ea9ae731@0.3": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.3",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.3,
+   "steps": 1,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.058,
+   "seconds": 1.5
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ],
+  "template": "a4ea9ae731",
+  "values": {
+   "--budget": "0.3"
+  },
+  "folder": "a4ea9ae731_0.3",
+  "seed": 0
+ },
+ "54a4fa28b0": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.1 --steps 10",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.1,
+   "steps": 10,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.721,
+   "seconds": 5.4
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ]
+ },
+ "a5a6b85498": {
+  "line": "python -m dllabs.labs.gradients.attack --budget 0.2 --steps 10",
+  "experiment": "attack",
+  "settings": {
+   "budget": 0.2,
+   "steps": 10,
+   "n": 1000,
+   "checkpoint": "digit_classifier.pt"
+  },
+  "metrics": {
+   "clean_accuracy": 0.962,
+   "attacked_accuracy": 0.06,
+   "seconds": 4.9
+  },
+  "files": [
+   "example_0.png",
+   "example_1.png",
+   "example_2.png",
+   "example_3.png"
+  ]
+ },
+ "a88428a7c1": {
+  "line": "python -m dllabs.labs.gradients.visualise --target 3",
+  "experiment": "visualise",
+  "settings": {
+   "target": 3,
+   "smoothness": 0.0,
+   "steps": 300
+  },
+  "metrics": {
+   "confidence": 1.0,
+   "grey_image_class": 1,
+   "grey_image_confidence": 0.9955,
+   "seconds": 1.5
+  },
+  "files": [
+   "image.png"
+  ]
+ },
+ "bb71b10ca5": {
+  "line": "python -m dllabs.labs.gradients.visualise --target 3 --smoothness 8",
+  "experiment": "visualise",
+  "settings": {
+   "target": 3,
+   "smoothness": 8.0,
+   "steps": 300
+  },
+  "metrics": {
+   "confidence": 0.9692,
+   "grey_image_class": 1,
+   "grey_image_confidence": 0.9955,
+   "seconds": 0.3
+  },
+  "files": [
+   "image.png"
+  ]
+ },
+ "ff35b5222d": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 1 --exact",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 1,
+   "exact": true,
+   "repeat_labels": false,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 600
+  },
+  "metrics": {
+   "largest_pixel_error": 0.0,
+   "label_recovered": true,
+   "seconds": 0.4
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "7972f7addc": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": false,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 600
+  },
+  "metrics": {
+   "median_quality_db": 100.13,
+   "recognisable_share": 1.0,
+   "seconds": 1.1
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "40bebb0efb": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --repeat-labels --steps 600",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": true,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 600
+  },
+  "metrics": {
+   "median_quality_db": 15.05,
+   "recognisable_share": 0.5,
+   "seconds": 1.1
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "b1b2e46c19": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --repeat-labels --steps 12000",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": true,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 12000
+  },
+  "metrics": {
+   "median_quality_db": 34.37,
+   "recognisable_share": 1.0,
+   "seconds": 32.1
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "b67e7d0406": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --unknown-labels --steps 600",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": false,
+   "unknown_labels": true,
+   "activation": "sigmoid",
+   "steps": 600
+  },
+  "metrics": {
+   "median_quality_db": 13.84,
+   "recognisable_share": 0.0,
+   "seconds": 1.1
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "57cd00b519": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --unknown-labels --steps 12000",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": false,
+   "unknown_labels": true,
+   "activation": "sigmoid",
+   "steps": 12000
+  },
+  "metrics": {
+   "median_quality_db": 42.97,
+   "recognisable_share": 1.0,
+   "seconds": 16.9
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "85a76f5b44": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --activation relu --steps 600",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": false,
+   "unknown_labels": false,
+   "activation": "relu",
+   "steps": 600
+  },
+  "metrics": {
+   "median_quality_db": 35.5,
+   "recognisable_share": 1.0,
+   "seconds": 1.4
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "f68490b7c1": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 8 --activation relu --steps 12000",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 8,
+   "exact": false,
+   "repeat_labels": false,
+   "unknown_labels": false,
+   "activation": "relu",
+   "steps": 12000
+  },
+  "metrics": {
+   "median_quality_db": 33.68,
+   "recognisable_share": 1.0,
+   "seconds": 18.7
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "6c74b52497": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 32 --repeat-labels --steps 600",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 32,
+   "exact": false,
+   "repeat_labels": true,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 600
+  },
+  "metrics": {
+   "median_quality_db": 9.48,
+   "recognisable_share": 0.0,
+   "seconds": 3.4
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "4d01418afd": {
+  "line": "python -m dllabs.labs.gradients.leak --batch-size 32 --repeat-labels --steps 12000",
+  "experiment": "leak",
+  "settings": {
+   "batch_size": 32,
+   "exact": false,
+   "repeat_labels": true,
+   "unknown_labels": false,
+   "activation": "sigmoid",
+   "steps": 12000
+  },
+  "metrics": {
+   "median_quality_db": 10.12,
+   "recognisable_share": 0.0,
+   "seconds": 19.3
+  },
+  "files": [
+   "recovered.png"
+  ]
+ },
+ "6afe4e1bb7": {
+  "line": "python -m dllabs.labs.gradients.penalty_buggy --weight 10",
+  "experiment": "penalty_buggy",
+  "settings": {
+   "weight": 10.0,
+   "train_steps": 400,
+   "n_train": 10000
+  },
+  "metrics": {
+   "clean": 0.962,
+   "one step, budget 0.1": 0.799,
+   "one step, budget 0.2": 0.366,
+   "ten steps, budget 0.1": 0.721,
+   "ten steps, budget 0.2": 0.06,
+   "seconds": 11.3
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "858d7d4d62": {
+  "line": "python -m dllabs.labs.gradients.penalty_buggy --weight 0",
+  "experiment": "penalty_buggy",
+  "settings": {
+   "weight": 0.0,
+   "train_steps": 400,
+   "n_train": 10000
+  },
+  "metrics": {
+   "clean": 0.962,
+   "one step, budget 0.1": 0.799,
+   "one step, budget 0.2": 0.366,
+   "ten steps, budget 0.1": 0.721,
+   "ten steps, budget 0.2": 0.06,
+   "seconds": 11.2
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "46641406cc": {
+  "line": "python -m dllabs.labs.gradients.penalty --weight 0",
+  "experiment": "penalty",
+  "settings": {
+   "weight": 0.0,
+   "train_steps": 400,
+   "n_train": 10000
+  },
+  "metrics": {
+   "clean": 0.962,
+   "one step, budget 0.1": 0.799,
+   "one step, budget 0.2": 0.366,
+   "ten steps, budget 0.1": 0.721,
+   "ten steps, budget 0.2": 0.06,
+   "seconds": 11.7
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "0a46e8be8e": {
+  "line": "python -m dllabs.labs.gradients.penalty --weight 1",
+  "experiment": "penalty",
+  "settings": {
+   "weight": 1.0,
+   "train_steps": 400,
+   "n_train": 10000
+  },
+  "metrics": {
+   "clean": 0.967,
+   "one step, budget 0.1": 0.821,
+   "one step, budget 0.2": 0.406,
+   "ten steps, budget 0.1": 0.755,
+   "ten steps, budget 0.2": 0.116,
+   "seconds": 22.6
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "41dac030d1": {
+  "line": "python -m dllabs.labs.gradients.penalty --weight 10",
+  "experiment": "penalty",
+  "settings": {
+   "weight": 10.0,
+   "train_steps": 400,
+   "n_train": 10000
+  },
+  "metrics": {
+   "clean": 0.925,
+   "one step, budget 0.1": 0.804,
+   "one step, budget 0.2": 0.6,
+   "ten steps, budget 0.1": 0.749,
+   "ten steps, budget 0.2": 0.392,
+   "seconds": 19.0
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "be47a306fb": {
+  "line": "python -m dllabs.labs.gradients.find_mislabelled",
+  "experiment": "find_mislabelled",
+  "settings": {
+   "flip": 0.05,
+   "n_train": 3000,
+   "train_steps": 300
+  },
+  "metrics": {
+   "share_of_suspects_with_wrong_label": 0.8162,
+   "share_of_largest_losses_with_wrong_label": 0.9191,
+   "shared_by_the_two_rankings": 114,
+   "base_rate": 0.05,
+   "wrong_labels": 136,
+   "seconds": 5.3
+  },
+  "files": [
+   "top_suspects.png"
+  ]
+ }
+}

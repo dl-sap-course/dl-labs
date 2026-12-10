@@ -1,0 +1,980 @@
+{
+ "00223fefe3": {
+  "line": "python -m dllabs.labs.differentiable.throw --find velocity",
+  "experiment": "throw",
+  "settings": {
+   "find": "velocity",
+   "bounce": null,
+   "starts": 1,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "step",
+   "slope_at": null
+  },
+  "metrics": {
+   "vx_found": 4.198,
+   "vy_found": 13.126,
+   "best_miss": 0.0398,
+   "hits": 1,
+   "starts": 1,
+   "valleys_in_landscape": 1,
+   "seconds": 6.8
+  },
+  "files": [
+   "landscape.png",
+   "miss_distance.png"
+  ]
+ },
+ "39ce429f84": {
+  "line": "python -m dllabs.labs.differentiable.throw --find physics",
+  "experiment": "throw",
+  "settings": {
+   "find": "physics",
+   "bounce": null,
+   "starts": 1,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "step",
+   "slope_at": null
+  },
+  "metrics": {
+   "gravity_found": 9.812,
+   "drag_found": 0.0798,
+   "mismatch": 0.000375,
+   "seconds": 6.2
+  },
+  "files": []
+ },
+ "d20f4e987d": {
+  "line": "python -m dllabs.labs.differentiable.throw --find velocity --starts 20",
+  "experiment": "throw",
+  "settings": {
+   "find": "velocity",
+   "bounce": null,
+   "starts": 20,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "step",
+   "slope_at": null
+  },
+  "metrics": {
+   "hits": 20,
+   "starts": 20,
+   "best_miss": 0.0,
+   "valleys_in_landscape": 1,
+   "seconds": 6.9
+  },
+  "files": [
+   "landscape.png",
+   "miss_distance.png"
+  ]
+ },
+ "c0c0be8ebf": {
+  "line": "python -m dllabs.labs.differentiable.throw --find velocity --bounce 0.7 --starts 20",
+  "experiment": "throw",
+  "settings": {
+   "find": "velocity",
+   "bounce": 0.7,
+   "starts": 20,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "step",
+   "slope_at": null
+  },
+  "metrics": {
+   "hits": 0,
+   "starts": 20,
+   "best_miss": 1.8964,
+   "valleys_in_landscape": 42,
+   "seconds": 10.4
+  },
+  "files": [
+   "landscape.png",
+   "miss_distance.png"
+  ]
+ },
+ "ea3b43c7d1": {
+  "line": "python -m dllabs.labs.differentiable.throw --find velocity --bounce 0.7 --slope-at 7",
+  "experiment": "throw",
+  "settings": {
+   "find": "velocity",
+   "bounce": 0.7,
+   "starts": 1,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "step",
+   "slope_at": 7.0
+  },
+  "metrics": {
+   "slope_from_gradient": 1.189,
+   "slope_of_curve": -0.515,
+   "vx_found": 3.558,
+   "vy_found": 4.225,
+   "best_miss": 1.9471,
+   "hits": 0,
+   "starts": 1,
+   "valleys_in_landscape": 42,
+   "seconds": 10.1
+  },
+  "files": [
+   "landscape.png",
+   "miss_distance.png"
+  ]
+ },
+ "cf28628e17": {
+  "line": "python -m dllabs.labs.differentiable.throw --find velocity --bounce 0.7 --impact inside --starts 20 --slope-at 7",
+  "experiment": "throw",
+  "settings": {
+   "find": "velocity",
+   "bounce": 0.7,
+   "starts": 20,
+   "iterations": 300,
+   "target": [
+    6.0,
+    2.0
+   ],
+   "impact": "inside",
+   "slope_at": 7.0
+  },
+  "metrics": {
+   "slope_from_gradient": -0.75,
+   "slope_of_curve": -0.751,
+   "hits": 0,
+   "starts": 20,
+   "best_miss": 0.8601,
+   "valleys_in_landscape": 6,
+   "seconds": 20.0
+  },
+  "files": [
+   "landscape.png",
+   "miss_distance.png"
+  ]
+ },
+ "db6506dfbf@5": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 5",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 5,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 19.56,
+   "numbers_fitted": 30,
+   "by_iteration": {
+    "1": 7.57,
+    "50": 16.51,
+    "200": 19.36,
+    "500": 19.56
+   },
+   "seconds": 1.2
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "5"
+  },
+  "folder": "db6506dfbf_5",
+  "seed": 0
+ },
+ "db6506dfbf@10": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 10",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 10,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 20.31,
+   "numbers_fitted": 60,
+   "by_iteration": {
+    "1": 8.01,
+    "50": 18.99,
+    "200": 20.26,
+    "500": 20.31
+   },
+   "seconds": 1.4
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "10"
+  },
+  "folder": "db6506dfbf_10",
+  "seed": 0
+ },
+ "db6506dfbf@20": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 20",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 20,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 23.84,
+   "numbers_fitted": 120,
+   "by_iteration": {
+    "1": 8.71,
+    "50": 19.9,
+    "200": 21.5,
+    "500": 23.84
+   },
+   "seconds": 2.6
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "20"
+  },
+  "folder": "db6506dfbf_20",
+  "seed": 0
+ },
+ "db6506dfbf@50": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 50",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 50,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 30.43,
+   "numbers_fitted": 300,
+   "by_iteration": {
+    "1": 11.39,
+    "50": 21.02,
+    "200": 28.02,
+    "500": 30.43
+   },
+   "seconds": 7.7
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "50"
+  },
+  "folder": "db6506dfbf_50",
+  "seed": 0
+ },
+ "db6506dfbf@100": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 100",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 100,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 33.58,
+   "numbers_fitted": 600,
+   "by_iteration": {
+    "1": 16.01,
+    "50": 24.57,
+    "200": 30.51,
+    "500": 33.58
+   },
+   "seconds": 18.7
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "100"
+  },
+  "folder": "db6506dfbf_100",
+  "seed": 0
+ },
+ "db6506dfbf@200": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 200",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 200,
+   "picture": "waves",
+   "freeze": null,
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 33.29,
+   "numbers_fitted": 1200,
+   "by_iteration": {
+    "1": 13.13,
+    "50": 24.59,
+    "200": 29.61,
+    "500": 33.29
+   },
+   "seconds": 38.9
+  },
+  "files": [
+   "picture.png"
+  ],
+  "template": "db6506dfbf",
+  "values": {
+   "--blobs": "200"
+  },
+  "folder": "db6506dfbf_200",
+  "seed": 0
+ },
+ "4e5a984bca": {
+  "line": "python -m dllabs.labs.differentiable.splat_image --blobs 50 --freeze positions",
+  "experiment": "splat_image",
+  "settings": {
+   "blobs": 50,
+   "picture": "waves",
+   "freeze": "positions",
+   "iterations": 500,
+   "size": 64
+  },
+  "metrics": {
+   "psnr": 26.98,
+   "numbers_fitted": 200,
+   "by_iteration": {
+    "1": 11.13,
+    "50": 19.79,
+    "200": 24.27,
+    "500": 26.98
+   },
+   "seconds": 3.4
+  },
+  "files": [
+   "picture.png"
+  ]
+ },
+ "b1223423aa": {
+  "line": "python -m dllabs.labs.differentiable.edit_image --edit move",
+  "experiment": "edit_image",
+  "settings": {
+   "blobs": 100,
+   "zoom": 1,
+   "edit": "move",
+   "iterations": 400
+  },
+  "metrics": {
+   "fit_db": 32.5992,
+   "blobs_selected": 45,
+   "change_inside": 0.2617,
+   "change_outside": 0.096,
+   "seconds": 11.1
+  },
+  "files": [
+   "edited.png"
+  ]
+ },
+ "163d26b929": {
+  "line": "python -m dllabs.labs.differentiable.edit_image --edit delete",
+  "experiment": "edit_image",
+  "settings": {
+   "blobs": 100,
+   "zoom": 1,
+   "edit": "delete",
+   "iterations": 400
+  },
+  "metrics": {
+   "fit_db": 32.5992,
+   "blobs_selected": 45,
+   "change_inside": 0.6135,
+   "change_outside": 0.0295,
+   "seconds": 13.6
+  },
+  "files": [
+   "edited.png"
+  ]
+ },
+ "d1e248498a": {
+  "line": "python -m dllabs.labs.differentiable.edit_image --edit enlarge",
+  "experiment": "edit_image",
+  "settings": {
+   "blobs": 100,
+   "zoom": 1,
+   "edit": "enlarge",
+   "iterations": 400
+  },
+  "metrics": {
+   "fit_db": 32.5992,
+   "blobs_selected": 45,
+   "change_inside": 0.0909,
+   "change_outside": 0.2436,
+   "seconds": 11.1
+  },
+  "files": [
+   "edited.png"
+  ]
+ },
+ "2e1a9b8c2c": {
+  "line": "python -m dllabs.labs.differentiable.edit_image --zoom 4",
+  "experiment": "edit_image",
+  "settings": {
+   "blobs": 100,
+   "zoom": 4,
+   "edit": null,
+   "iterations": 400
+  },
+  "metrics": {
+   "fit_db": 32.5992,
+   "blobs_at_zoom_db": 31.9966,
+   "pixels_enlarged_db": 33.9127,
+   "same_storage_pixels_db": 28.8073,
+   "seconds": 14.0
+  },
+  "files": [
+   "edited.png"
+  ]
+ },
+ "3b5cecaa9d": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 2",
+  "experiment": "shadows",
+  "settings": {
+   "views": 2,
+   "representation": "network",
+   "iterations": 600,
+   "smooth": 0.0
+  },
+  "metrics": {
+   "scene_psnr": 6.64,
+   "given_shadow_mismatch": 0.000182,
+   "new_shadow_mismatch": 0.122293,
+   "seconds": 8.5
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "cf97bde2b8": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 4",
+  "experiment": "shadows",
+  "settings": {
+   "views": 4,
+   "representation": "network",
+   "iterations": 600,
+   "smooth": 0.0
+  },
+  "metrics": {
+   "scene_psnr": 17.66,
+   "given_shadow_mismatch": 0.001451,
+   "new_shadow_mismatch": 0.00445,
+   "seconds": 18.8
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "e92a99bdeb": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 16",
+  "experiment": "shadows",
+  "settings": {
+   "views": 16,
+   "representation": "network",
+   "iterations": 600,
+   "smooth": 0.0
+  },
+  "metrics": {
+   "scene_psnr": 19.6,
+   "given_shadow_mismatch": 0.001467,
+   "new_shadow_mismatch": 0.002207,
+   "seconds": 18.9
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "487820852a": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 2 --as grid",
+  "experiment": "shadows",
+  "settings": {
+   "views": 2,
+   "representation": "grid",
+   "iterations": 600,
+   "smooth": 0.0
+  },
+  "metrics": {
+   "scene_psnr": 13.38,
+   "given_shadow_mismatch": 0.000291,
+   "new_shadow_mismatch": 0.020176,
+   "seconds": 0.5
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "a23e4d4f1a": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 16 --as grid",
+  "experiment": "shadows",
+  "settings": {
+   "views": 16,
+   "representation": "grid",
+   "iterations": 600,
+   "smooth": 0.0
+  },
+  "metrics": {
+   "scene_psnr": 13.43,
+   "given_shadow_mismatch": 0.001002,
+   "new_shadow_mismatch": 0.00257,
+   "seconds": 0.5
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "313c710f98": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 16 --as grid --smooth 0.01",
+  "experiment": "shadows",
+  "settings": {
+   "views": 16,
+   "representation": "grid",
+   "iterations": 600,
+   "smooth": 0.01
+  },
+  "metrics": {
+   "scene_psnr": 22.81,
+   "given_shadow_mismatch": 0.001358,
+   "new_shadow_mismatch": 0.001802,
+   "seconds": 0.8
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "7ea1cfa035": {
+  "line": "python -m dllabs.labs.differentiable.shadows --views 2 --as grid --smooth 0.01",
+  "experiment": "shadows",
+  "settings": {
+   "views": 2,
+   "representation": "grid",
+   "iterations": 600,
+   "smooth": 0.01
+  },
+  "metrics": {
+   "scene_psnr": 13.29,
+   "given_shadow_mismatch": 0.000305,
+   "new_shadow_mismatch": 0.01976,
+   "seconds": 0.7
+  },
+  "files": [
+   "scene.png"
+  ]
+ },
+ "111aaa619e": {
+  "line": "python -m dllabs.labs.differentiable.pinn --swings 1",
+  "experiment": "pinn",
+  "settings": {
+   "swings": 1.0,
+   "features": "none",
+   "measurements": 0,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "loss": 1e-06,
+   "error": 0.0001,
+   "law_term": 1e-06,
+   "start_term": 0.0,
+   "seconds": 23.0
+  },
+  "files": [
+   "motion.png"
+  ]
+ },
+ "1b080c0433": {
+  "line": "python -m dllabs.labs.differentiable.pinn --swings 6",
+  "experiment": "pinn",
+  "settings": {
+   "swings": 6.0,
+   "features": "none",
+   "measurements": 0,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "loss": 0.009148,
+   "error": 0.6729,
+   "law_term": 0.008683,
+   "start_term": 0.000466,
+   "seconds": 24.8
+  },
+  "files": [
+   "motion.png"
+  ]
+ },
+ "f827883299": {
+  "line": "python -m dllabs.labs.differentiable.pinn --swings 6 --features fourier",
+  "experiment": "pinn",
+  "settings": {
+   "swings": 6.0,
+   "features": "fourier",
+   "measurements": 0,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "loss": 2e-06,
+   "error": 0.0009,
+   "law_term": 2e-06,
+   "start_term": 0.0,
+   "seconds": 40.5
+  },
+  "files": [
+   "motion.png"
+  ]
+ },
+ "5a2e3b70f8": {
+  "line": "python -m dllabs.labs.differentiable.pinn --swings 6 --measurements 12",
+  "experiment": "pinn",
+  "settings": {
+   "swings": 6.0,
+   "features": "none",
+   "measurements": 12,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "loss": 0.032795,
+   "error": 0.3214,
+   "law_term": 0.017106,
+   "start_term": 0.000943,
+   "seconds": 30.2
+  },
+  "files": [
+   "motion.png"
+  ]
+ },
+ "de248077ab": {
+  "line": "python -m dllabs.labs.differentiable.pinn --swings 6 --until 0.1667",
+  "experiment": "pinn",
+  "settings": {
+   "swings": 6.0,
+   "features": "none",
+   "measurements": 0,
+   "train_steps": 3000,
+   "until": 0.1667
+  },
+  "metrics": {
+   "loss": 0.000146,
+   "error": 0.005,
+   "law_term": 5.5e-05,
+   "start_term": 9.1e-05,
+   "seconds": 28.0
+  },
+  "files": [
+   "motion.png"
+  ]
+ },
+ "b696536b15": {
+  "line": "python -m dllabs.labs.differentiable.parabola --fit supervised",
+  "experiment": "parabola",
+  "settings": {
+   "fit": "supervised",
+   "start": "plain",
+   "train_steps": 3000,
+   "flow_steps": 4000,
+   "examples": 200
+  },
+  "metrics": {
+   "share_positive": 0.669,
+   "sign_changes": 4,
+   "root": "both",
+   "mean_size": 0.092,
+   "max_error_beyond_0.1": 0.9536,
+   "mean_error_beyond_0.1": 0.626,
+   "max_squared_miss_beyond_0.1": 0.9174,
+   "start_share_positive": 0.862,
+   "final_loss": 0.453878,
+   "sign_changes_at": [
+    0.09,
+    0.256,
+    0.41,
+    0.914
+   ],
+   "seconds": 3.2
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "2d94d70e46": {
+  "line": "python -m dllabs.labs.differentiable.parabola --fit program",
+  "experiment": "parabola",
+  "settings": {
+   "fit": "program",
+   "start": "plain",
+   "train_steps": 3000,
+   "flow_steps": 4000,
+   "examples": 200
+  },
+  "metrics": {
+   "share_positive": 1.0,
+   "sign_changes": 0,
+   "root": "+",
+   "mean_size": 0.7181,
+   "max_error_beyond_0.1": 0.0017,
+   "mean_error_beyond_0.1": 0.0002,
+   "max_squared_miss_beyond_0.1": 0.0011,
+   "start_share_positive": 0.862,
+   "final_loss": 0.0,
+   "sign_changes_at": [],
+   "seconds": 6.3
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "76738ba835": {
+  "line": "python -m dllabs.labs.differentiable.parabola --fit program --seed 1",
+  "experiment": "parabola",
+  "settings": {
+   "fit": "program",
+   "start": "plain",
+   "train_steps": 3000,
+   "flow_steps": 4000,
+   "examples": 200
+  },
+  "metrics": {
+   "share_positive": 1.0,
+   "sign_changes": 0,
+   "root": "+",
+   "mean_size": 0.7195,
+   "max_error_beyond_0.1": 0.0031,
+   "mean_error_beyond_0.1": 0.0014,
+   "max_squared_miss_beyond_0.1": 0.004,
+   "start_share_positive": 1.0,
+   "final_loss": 6e-06,
+   "sign_changes_at": [],
+   "seconds": 2.5
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "f68872bfcb": {
+  "line": "python -m dllabs.labs.differentiable.parabola --fit program --seed 2",
+  "experiment": "parabola",
+  "settings": {
+   "fit": "program",
+   "start": "plain",
+   "train_steps": 3000,
+   "flow_steps": 4000,
+   "examples": 200
+  },
+  "metrics": {
+   "share_positive": 0.0,
+   "sign_changes": 0,
+   "root": "-",
+   "mean_size": 0.7183,
+   "max_error_beyond_0.1": 0.0042,
+   "mean_error_beyond_0.1": 0.0003,
+   "max_squared_miss_beyond_0.1": 0.003,
+   "start_share_positive": 0.0,
+   "final_loss": 1e-06,
+   "sign_changes_at": [],
+   "seconds": 3.9
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "95b35a453b": {
+  "line": "python -m dllabs.labs.differentiable.parabola --fit flow",
+  "experiment": "parabola",
+  "settings": {
+   "fit": "flow",
+   "start": "plain",
+   "train_steps": 3000,
+   "flow_steps": 4000,
+   "examples": 200
+  },
+  "metrics": {
+   "x=0.05": {
+    "share_positive": 0.517,
+    "mean_error": 0.0314
+   },
+   "x=0.25": {
+    "share_positive": 0.556,
+    "mean_error": 0.016
+   },
+   "x=0.5": {
+    "share_positive": 0.54,
+    "mean_error": 0.0201
+   },
+   "x=0.9": {
+    "share_positive": 0.534,
+    "mean_error": 0.027
+   },
+   "seconds": 8.1
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "21e55d93ad": {
+  "line": "python -m dllabs.labs.differentiable.chaos",
+  "experiment": "chaos",
+  "settings": {
+   "fit": null,
+   "start": "chaotic",
+   "dt": 0.05,
+   "lr": 0.01
+  },
+  "metrics": {
+   "regular": {
+    "T=2": 0.956,
+    "T=6": 2.32,
+    "T=10": 2.71,
+    "T=20": 6.96
+   },
+   "chaotic": {
+    "T=2": 5.1,
+    "T=6": 208.0,
+    "T=10": 54000.0,
+    "T=20": 28600000000.0
+   },
+   "at_10s": {
+    "gradient": 53930.0,
+    "two_throws": {
+     "0.01": -44.39,
+     "0.0001": 5055.0,
+     "1e-06": 53900.0,
+     "1e-08": 53930.0
+    }
+   },
+   "seconds": 9.0
+  },
+  "files": [
+   "gradient.png"
+  ]
+ },
+ "2a47a155fc": {
+  "line": "python -m dllabs.labs.differentiable.chaos --fit direct --start regular",
+  "experiment": "chaos",
+  "settings": {
+   "fit": "direct",
+   "start": "regular",
+   "dt": 0.05,
+   "lr": 0.01
+  },
+  "metrics": {
+   "found": 1,
+   "within_0.01": 5,
+   "final_errors": [
+    0.00492,
+    0.00203,
+    9.39e-05,
+    0.00503,
+    0.00147
+   ],
+   "iterations": 67,
+   "seconds": 23.6
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "d309e839c8": {
+  "line": "python -m dllabs.labs.differentiable.chaos --fit direct",
+  "experiment": "chaos",
+  "settings": {
+   "fit": "direct",
+   "start": "chaotic",
+   "dt": 0.05,
+   "lr": 0.01
+  },
+  "metrics": {
+   "found": 0,
+   "within_0.01": 0,
+   "final_errors": [
+    0.282,
+    0.076,
+    0.0978,
+    0.277,
+    0.064
+   ],
+   "iterations": 67,
+   "seconds": 23.0
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "ebeee54fc9": {
+  "line": "python -m dllabs.labs.differentiable.chaos --fit grow",
+  "experiment": "chaos",
+  "settings": {
+   "fit": "grow",
+   "start": "chaotic",
+   "dt": 0.05,
+   "lr": 0.01
+  },
+  "metrics": {
+   "found": 0,
+   "within_0.01": 0,
+   "final_errors": [
+    0.0589,
+    0.0483,
+    0.0332,
+    0.24,
+    0.0319
+   ],
+   "iterations": 150,
+   "seconds": 21.8
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "a1863d897f": {
+  "line": "python -m dllabs.labs.differentiable.chaos --fit grow-and-shrink",
+  "experiment": "chaos",
+  "settings": {
+   "fit": "grow-and-shrink",
+   "start": "chaotic",
+   "dt": 0.05,
+   "lr": 0.01
+  },
+  "metrics": {
+   "found": 5,
+   "within_0.01": 5,
+   "final_errors": [
+    1.35e-05,
+    2.93e-06,
+    1.59e-06,
+    6.45e-07,
+    4.94e-08
+   ],
+   "iterations": 150,
+   "seconds": 23.1
+  },
+  "files": [
+   "fit.png"
+  ]
+ }
+}

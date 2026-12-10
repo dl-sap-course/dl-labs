@@ -1,0 +1,742 @@
+{
+ "2f09ba962c": {
+  "line": "python -m dllabs.labs.optimiser.which_solution",
+  "experiment": "which_solution",
+  "settings": {
+   "steps": 5000,
+   "large_start": 1.0,
+   "with_sign_descent": false,
+   "with_sgd": false,
+   "batch_size": 4
+  },
+  "metrics": {
+   "no training (all weights zero)": {
+    "training loss": 3.22,
+    "size": 0.0,
+    "distance to the smallest solution": 0.777,
+    "test error": 3.961
+   },
+   "the smallest solution (computed directly)": {
+    "training loss": 1.54e-12,
+    "size": 0.777,
+    "distance to the smallest solution": 0.0,
+    "test error": 3.59
+   },
+   "gradient descent from zero": {
+    "training loss": 8.78e-14,
+    "size": 0.777,
+    "distance to the smallest solution": 0.0,
+    "test error": 3.59
+   },
+   "gradient descent from a large random start": {
+    "training loss": 4.16e-12,
+    "size": 8.897,
+    "distance to the smallest solution": 8.863,
+    "test error": 82.068
+   },
+   "Adam from zero": {
+    "training loss": 5.02e-06,
+    "size": 0.958,
+    "distance to the smallest solution": 0.559,
+    "test error": 4.398
+   },
+   "seconds": 2.2
+  },
+  "files": [
+   "weights.png"
+  ]
+ },
+ "13c2ed4b47": {
+  "line": "python -m dllabs.labs.optimiser.which_solution --with-sgd",
+  "experiment": "which_solution",
+  "settings": {
+   "steps": 5000,
+   "large_start": 1.0,
+   "with_sign_descent": false,
+   "with_sgd": true,
+   "batch_size": 4
+  },
+  "metrics": {
+   "no training (all weights zero)": {
+    "training loss": 3.22,
+    "size": 0.0,
+    "distance to the smallest solution": 0.777,
+    "test error": 3.961
+   },
+   "the smallest solution (computed directly)": {
+    "training loss": 1.54e-12,
+    "size": 0.777,
+    "distance to the smallest solution": 0.0,
+    "test error": 3.59
+   },
+   "gradient descent from zero": {
+    "training loss": 8.78e-14,
+    "size": 0.777,
+    "distance to the smallest solution": 0.0,
+    "test error": 3.59
+   },
+   "gradient descent from a large random start": {
+    "training loss": 4.16e-12,
+    "size": 8.897,
+    "distance to the smallest solution": 8.863,
+    "test error": 82.068
+   },
+   "Adam from zero": {
+    "training loss": 5.02e-06,
+    "size": 0.958,
+    "distance to the smallest solution": 0.559,
+    "test error": 4.398
+   },
+   "stochastic descent from zero, batch 4": {
+    "training loss": 1.78e-16,
+    "size": 0.777,
+    "distance to the smallest solution": 0.0,
+    "test error": 3.59
+   },
+   "seconds": 2.9
+  },
+  "files": [
+   "weights.png"
+  ]
+ },
+ "fa8a1f8f26": {
+  "line": "python -m dllabs.labs.optimiser.trajectories --lr 0.076",
+  "experiment": "trajectories",
+  "settings": {
+   "lr": 0.076,
+   "adam_lr": 0.05,
+   "steps": 500
+  },
+  "metrics": {
+   "steps_to_reach_1e-4": {
+    "gradient descent": 59,
+    "momentum 0.9 (step \u03b7 / 10)": 87,
+    "Adam": 24
+   },
+   "stability_limit": 0.08,
+   "seconds": 0.8
+  },
+  "files": [
+   "paths.png"
+  ]
+ },
+ "3f193a3d46": {
+  "line": "python -m dllabs.labs.optimiser.trajectories --lr 0.081",
+  "experiment": "trajectories",
+  "settings": {
+   "lr": 0.081,
+   "adam_lr": 0.05,
+   "steps": 500
+  },
+  "metrics": {
+   "steps_to_reach_1e-4": {
+    "gradient descent": "diverges",
+    "momentum 0.9 (step \u03b7 / 10)": 71,
+    "Adam": 24
+   },
+   "stability_limit": 0.08,
+   "seconds": 0.9
+  },
+  "files": [
+   "paths.png"
+  ]
+ },
+ "5e34840e41": {
+  "line": "python -m dllabs.labs.optimiser.sharpness --lr 0.5",
+  "experiment": "sharpness",
+  "settings": {
+   "lr": 0.5,
+   "train_steps": 1200,
+   "measure_every": 100,
+   "batch_size": null
+  },
+  "metrics": {
+   "sharpness at the end": 4.18,
+   "limit": 4.0,
+   "curvature before the first step": 4.6,
+   "by_step": {
+    "1": {
+     "curvature": 4.58,
+     "loss": 0.0928
+    },
+    "100": {
+     "curvature": 4.36,
+     "loss": 0.0353
+    },
+    "200": {
+     "curvature": 4.27,
+     "loss": 0.0339
+    },
+    "300": {
+     "curvature": 4.12,
+     "loss": 0.0275
+    },
+    "400": {
+     "curvature": 4.03,
+     "loss": 0.0276
+    },
+    "500": {
+     "curvature": 4.09,
+     "loss": 0.0262
+    },
+    "600": {
+     "curvature": 4.2,
+     "loss": 0.0203
+    },
+    "700": {
+     "curvature": 4.11,
+     "loss": 0.0219
+    },
+    "800": {
+     "curvature": 4.2,
+     "loss": 0.0197
+    },
+    "900": {
+     "curvature": 4.17,
+     "loss": 0.0175
+    },
+    "1000": {
+     "curvature": 4.07,
+     "loss": 0.0148
+    },
+    "1100": {
+     "curvature": 4.33,
+     "loss": 0.0149
+    },
+    "1200": {
+     "curvature": 4.18,
+     "loss": 0.0157
+    }
+   },
+   "diverged": false,
+   "seconds": 5.9
+  },
+  "files": [
+   "curvature.png"
+  ]
+ },
+ "4366464fc7": {
+  "line": "python -m dllabs.labs.optimiser.double_descent",
+  "experiment": "double_descent",
+  "settings": {
+   "features": [
+    10,
+    30,
+    60,
+    90,
+    100,
+    110,
+    150,
+    300,
+    1000,
+    3000
+   ],
+   "ridge": 0.0,
+   "noise": 0.3,
+   "n_train": 100,
+   "repeats": 5
+  },
+  "metrics": {
+   "test_error_by_features": {
+    "10": 0.7193,
+    "30": 0.4373,
+    "60": 0.3811,
+    "90": 1.9772,
+    "100": 12.1478,
+    "110": 2.1108,
+    "150": 0.3968,
+    "300": 0.1461,
+    "1000": 0.0828,
+    "3000": 0.0708
+   },
+   "seconds": 0.4
+  },
+  "files": [
+   "test_error.png"
+  ]
+ },
+ "bffd30bc38": {
+  "line": "python -m dllabs.labs.optimiser.double_descent --noise 0",
+  "experiment": "double_descent",
+  "settings": {
+   "features": [
+    10,
+    30,
+    60,
+    90,
+    100,
+    110,
+    150,
+    300,
+    1000,
+    3000
+   ],
+   "ridge": 0.0,
+   "noise": 0.0,
+   "n_train": 100,
+   "repeats": 5
+  },
+  "metrics": {
+   "test_error_by_features": {
+    "10": 0.6846,
+    "30": 0.374,
+    "60": 0.2172,
+    "90": 0.4683,
+    "100": 3.4896,
+    "110": 0.5938,
+    "150": 0.1492,
+    "300": 0.0347,
+    "1000": 0.0176,
+    "3000": 0.0101
+   },
+   "seconds": 0.5
+  },
+  "files": [
+   "test_error.png"
+  ]
+ },
+ "f7f1501a54": {
+  "line": "python -m dllabs.labs.optimiser.double_descent --n-train 200",
+  "experiment": "double_descent",
+  "settings": {
+   "features": [
+    10,
+    30,
+    60,
+    90,
+    100,
+    110,
+    150,
+    300,
+    1000,
+    3000
+   ],
+   "ridge": 0.0,
+   "noise": 0.3,
+   "n_train": 200,
+   "repeats": 5
+  },
+  "metrics": {
+   "test_error_by_features": {
+    "10": 0.5984,
+    "30": 0.2972,
+    "60": 0.1751,
+    "90": 0.2266,
+    "100": 0.197,
+    "110": 0.2193,
+    "150": 0.4599,
+    "200": 24.809,
+    "300": 0.389,
+    "1000": 0.1402,
+    "3000": 0.1275
+   },
+   "seconds": 0.6
+  },
+  "files": [
+   "test_error.png"
+  ]
+ },
+ "23fdffa9df": {
+  "line": "python -m dllabs.labs.optimiser.double_descent --ridge 1",
+  "experiment": "double_descent",
+  "settings": {
+   "features": [
+    10,
+    30,
+    60,
+    90,
+    100,
+    110,
+    150,
+    300,
+    1000,
+    3000
+   ],
+   "ridge": 1.0,
+   "noise": 0.3,
+   "n_train": 100,
+   "repeats": 5
+  },
+  "metrics": {
+   "test_error_by_features": {
+    "10": 0.7136,
+    "30": 0.3734,
+    "60": 0.246,
+    "90": 0.2698,
+    "100": 0.258,
+    "110": 0.2437,
+    "150": 0.201,
+    "300": 0.1189,
+    "1000": 0.0794,
+    "3000": 0.0697
+   },
+   "seconds": 1.5
+  },
+  "files": [
+   "test_error.png"
+  ]
+ },
+ "97c11ce00c": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 1.0,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": 4400,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 0.9915,
+   "weight_norm": 46.93,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 13.74,
+   "seconds": 45.5
+  },
+  "files": [
+   "accuracy.png"
+  ]
+ },
+ "c56103f016@0": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 0",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 0.0,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": null,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 0.0,
+   "weight_norm": 82.97,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 26.58,
+   "seconds": 40.6
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "0"
+  },
+  "folder": "c56103f016_0",
+  "seed": 0
+ },
+ "c56103f016@0.1": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 0.1",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 0.1,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": null,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 0.0014,
+   "weight_norm": 67.99,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 20.18,
+   "seconds": 29.8
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "0.1"
+  },
+  "folder": "c56103f016_0.1",
+  "seed": 0
+ },
+ "c56103f016@0.3": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 0.3",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 0.3,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": null,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 0.0278,
+   "weight_norm": 58.92,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 17.29,
+   "seconds": 44.3
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "0.3"
+  },
+  "folder": "c56103f016_0.3",
+  "seed": 0
+ },
+ "c56103f016@1": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 1",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 1.0,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": 4400,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 0.9915,
+   "weight_norm": 46.93,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 13.74,
+   "seconds": 52.1
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "1"
+  },
+  "folder": "c56103f016_1",
+  "seed": 0
+ },
+ "c56103f016@3": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 3",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 3.0,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": 200,
+   "generalised_at_step": 2200,
+   "final_train_accuracy": 1.0,
+   "final_test_accuracy": 1.0,
+   "weight_norm": 41.54,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 11.06,
+   "seconds": 50.9
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "3"
+  },
+  "folder": "c56103f016_3",
+  "seed": 0
+ },
+ "c56103f016@10": {
+  "line": "python -m dllabs.labs.optimiser.delayed_generalisation --weight-decay 10",
+  "experiment": "delayed_generalisation",
+  "settings": {
+   "weight_decay": 10.0,
+   "train_steps": 5000,
+   "remove_weight_direction": false,
+   "modulus": 53
+  },
+  "metrics": {
+   "fitted_at_step": null,
+   "generalised_at_step": null,
+   "final_train_accuracy": 0.8519,
+   "final_test_accuracy": 0.5217,
+   "weight_norm": 21.79,
+   "weight_norm_at_start": 59.0,
+   "largest_score": 2.65,
+   "seconds": 37.7
+  },
+  "files": [
+   "accuracy.png"
+  ],
+  "template": "c56103f016",
+  "values": {
+   "--weight-decay": "10"
+  },
+  "folder": "c56103f016_10",
+  "seed": 0
+ },
+ "2c8c819879": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 1 --weight 0.5",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 1,
+   "weight": 0.5,
+   "scale_task_2": 1.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.0049,
+   "loss_task_2": 0.485,
+   "mean_gradient_cosine": -0.39,
+   "seconds": 2.3
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "f821704da6": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 1 --weight 0.35",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 1,
+   "weight": 0.35,
+   "scale_task_2": 1.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.5039,
+   "loss_task_2": 0.0027,
+   "mean_gradient_cosine": -0.94,
+   "seconds": 2.4
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "d466c26879": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 1 --weight 0.65",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 1,
+   "weight": 0.65,
+   "scale_task_2": 1.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.0097,
+   "loss_task_2": 0.485,
+   "mean_gradient_cosine": -0.226,
+   "seconds": 2.4
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "ea2f57927b": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 4 --weight 0.35",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 4,
+   "weight": 0.35,
+   "scale_task_2": 1.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.0187,
+   "loss_task_2": 0.0109,
+   "mean_gradient_cosine": -0.64,
+   "seconds": 2.4
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "e29e9c74d6": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 4 --weight 0.65",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 4,
+   "weight": 0.65,
+   "scale_task_2": 1.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.003,
+   "loss_task_2": 0.0091,
+   "mean_gradient_cosine": -0.549,
+   "seconds": 2.4
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "09e70bd22c": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 1 --weight 0.5 --scale-task-2 100",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 1,
+   "weight": 0.5,
+   "scale_task_2": 100.0,
+   "surgery": false,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.5046,
+   "loss_task_2": 0.0022,
+   "mean_gradient_cosine": -0.052,
+   "seconds": 2.5
+  },
+  "files": [
+   "losses.png"
+  ]
+ },
+ "3f91f4570a": {
+  "line": "python -m dllabs.labs.optimiser.batch_grid --batch-size 16 --lr 0.1",
+  "experiment": "batch_grid",
+  "settings": {
+   "batch_size": 16,
+   "lr": 0.1,
+   "epochs": 10,
+   "updates": null,
+   "n_train": 2000
+  },
+  "metrics": {
+   "test_accuracy": 0.9055,
+   "train_loss": 0.0803,
+   "updates": 1250,
+   "images_processed": 20000,
+   "seconds": 0.6
+  },
+  "files": []
+ },
+ "b51b31f4a9": {
+  "line": "python -m dllabs.labs.optimiser.two_tasks --width 2 --surgery",
+  "experiment": "two_tasks",
+  "settings": {
+   "width": 2,
+   "weight": 0.5,
+   "scale_task_2": 1.0,
+   "surgery": true,
+   "combine": null,
+   "train_steps": 1500
+  },
+  "metrics": {
+   "loss_task_1": 0.0045,
+   "loss_task_2": 0.0072,
+   "mean_gradient_cosine": -0.6,
+   "seconds": 2.4
+  },
+  "files": [
+   "losses.png"
+  ]
+ }
+}

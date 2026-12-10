@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lab guide: all the labs",
+      "detail": "Starts the list of all the labs, in order, with your progress. Ctrl+click the address it prints to open it in a tab of the editor.",
+      "type": "shell",
+      "command": "python -m dllabs.tools.guide",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "options": {
+        "env": {
+          "PYTHONPATH": "src"
+        }
+      }
+    },
+    {
+      "label": "Lab guide: open the slides",
+      "detail": "Starts the guided slides of one lab. Ctrl+click the address it prints to open them in a tab of the editor.",
+      "type": "shell",
+      "command": "python -m dllabs.tools.guide ${input:lab}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "options": {
+        "env": {
+          "PYTHONPATH": "src"
+        }
+      }
+    },
+    {
+      "label": "Lab guide: start this lab again",
+      "detail": "Deletes your runs and predictions of one lab, after asking.",
+      "type": "shell",
+      "command": "python -m dllabs.tools.guide ${input:lab} --reset",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
+      "options": {
+        "env": {
+          "PYTHONPATH": "src"
+        }
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "lab",
+      "type": "pickString",
+      "description": "Which lab?",
+      "options": [
+        "optimiser",
+        "gradients",
+        "differentiable",
+        "build",
+        "inductive_bias",
+        "parameterisation",
+        "structure",
+        "sequences",
+        "unmasking",
+        "transport",
+        "score",
+        "without_labels"
+      ],
+      "default": "optimiser"
+    }
+  ]
+}

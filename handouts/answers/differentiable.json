@@ -1,0 +1,94 @@
+{
+ "warmup": {
+  "answers": [
+   3,
+   10.81,
+   0.2
+  ],
+  "tolerance": [
+   0.02,
+   0.03,
+   0.006
+  ],
+  "explain": "`v_x = 6 / 2 = 3` and `v_y = (2 + 9.81 · 2) / 2 = 10.81`. Raising `v_x` by 0.1 moves the end point by `0.1 · T = 0.2`: the derivative of the end point with respect to the launch velocity is `T` times the identity. With a floor, the height after 2 seconds is a chain of arches in `v_y`, with a kink wherever the ball is on the floor at exactly 2 seconds."
+ },
+ "shadows": {
+  "explain": "Nothing changes. Both arrangements cast the same two shadows; only a view along the diagonal tells them apart."
+ },
+ "spring": {
+  "explain": "`cos(w t)` differentiated twice gives `-w^2 cos(w t)`, so the law holds; it starts at 1 with slope 0. The zero function obeys the law exactly and violates only the start."
+ },
+ "gradient": {
+  "steps": [
+   "`p_N = N dt v_0 + C`, where `C` comes from the acceleration and does not depend on `v_0`, so the derivative is `N dt = T`: the same as the warm-up. Backpropagation through 200 steps computes exactly this number, as a sum of 200 contributions of size `dt`. (Test: `test_the_gradient_through_the_simulator_is_the_flight_time`.)",
+   "`∂v_(n+1) / ∂v_n = 1 - 2 dt c |v_n|`, slightly below 1: drag forgets the starting velocity.",
+   "Each factor is `1 - 2 dt c |v| = 1 - 0.001 |v|`, so at about 5 m/s it is 0.995, half a percent below 1. The product of 200 is about `e^(-200 · 0.005) = e^(-1)`, about a third (0.30 to 0.38 computed along real flights from 3 to 10 m/s; in two dimensions, for the launch `(3, 3)`, the Jacobian of the final velocity with respect to the launch velocity shrinks by 0.46 and 0.28 in its two directions). Weakened, not vanished: drag forgets the launch over about `1 / (2 c |v|)`, some 2 s, which is the length of the flight. It would vanish with ten times the drag or the flight time. To explode, a step must stretch some direction of the state by more than 1, step after step: the exploding gradients of recurrent networks. Chaotic systems (a double pendulum, weather) do this: they have a positive largest Lyapunov exponent, so the product has a direction that grows like `exp(λ T)`, even when, as for the frictionless pendulum, other directions shrink to keep area; our thrown ball has no such direction. That is a different failure from the bounce of Part 1, and worth naming as a second one: through the bounce the gradient is not the slope of the curve; through chaos it is the exact slope, of a curve too rough to follow, so a step of any useful size lands where that slope says nothing.",
+   "The factor is `∂v_(n+1) / ∂v_n = -e`: finite. The trouble is not there. Changing `v_0` changes *when* the bounce happens. The simulator of Part 1 reflects the ball at the end of a whole time step, so its derivative treats the moment of the bounce as fixed: that gradient is not the slope of the physics, and after a bounce it often has the wrong sign (Part 1, `--slope-at`). With the bounce placed at the moment of impact the gradient is right on each arch. But the number of bounces that fit in 2 seconds changes too: the end position as a function of `v_0` is a chain of arches, and a correct gradient still knows nothing about the next arch."
+  ]
+ },
+ "closing": {
+  "answers": "cdbac"
+ },
+ "roots": {
+  "explain": "`d/df (f^2 - x)^2 = 4 f (f^2 - x)`. It is zero at `f = 0` and at the two roots. For a small positive `f` and `x = 0.5`, `f^2 - x` is negative, so the derivative is negative and descent *raises* `f`, towards `+sqrt(x)`; for a small negative `f` it lowers it, towards `-sqrt(x)`. The loss pushes `f` away from zero in the direction it already has: for each `x` taken on its own, the sign at the start decides the root."
+ },
+ "doubling": {
+  "answers": [
+   1024
+  ],
+  "tolerance": [
+   0.5
+  ],
+  "explain": "Each step multiplies the derivative by 2 (away from the jumps), so after 10 steps it is `2^10 = 1024`, after `n` steps `2^n`, while the result stays between 0 and 1. A curve that never leaves [0, 1] with a slope of 1024 must turn over about every thousandth of the starting interval: the slope is exact, and useless for any step longer than that."
+ },
+ "bounce": {
+  "explain": "A full answer mentions: (1) what went wrong: the simulator reflects the ball at the end of a whole time step, so its derivative treats the moment of the bounce as fixed, and at (4.2, 7) the gradient (+1.19) and the slope of the curve (-0.52) have opposite signs; (2) what the repair did: placing the bounce at the moment of impact makes them agree (-0.75 and -0.751); (3) why more iterations do not help: the miss distance as a function of the launch velocity is a chain of arches with real local minima, so even a correct gradient stops in the nearest valley (0 of 20 still arrive). A better initialisation or a search over initialisations would help; a soft floor or a loss averaged over perturbed launches would smooth the arches, as M2 smooths a pen stroke."
+ },
+ "pinn": {
+  "explain": "A full answer mentions: (1) the loss is small (0.009, against 1 for the zero function) while the error is large (0.67): the network is right near `t = 0` and nearly flat after it; (2) the zero function obeys the law exactly, so only the initial-condition term opposes the wrong answer, and it is met (0.0005); (3) two explanations: spectral bias (slow variations first; Fourier features put fast ones at the input, error 0.001) and the initial conditions not being carried forward in time (Wang, Sankaran and Perdikaris, 2022, causal training); the `--until` run learns one fast swing on a short interval (error 0.005), so speed alone is not the cause; (4) a dozen measurements help only partly (0.32)."
+ },
+ "roots_why": {
+  "explain": "For one `x`, the average of `(c - y)^2` over `y = +sqrt(x)` and `y = -sqrt(x)` in equal shares is smallest at `c = 0`, the mean of the two answers: squared error returns the average of the answers it was shown, and here the average is no answer at all. Through the program, each seed found one root on the whole interval. Where the untrained network had one sign on all of [0, 1] (most seeds), the root found has that sign: the by-hand derivative pushes every `f(x)` away from zero in the direction it already has. Where the untrained network changed sign inside the interval, the per-`x` argument no longer decides: the outputs at different `x` share the network's weights, so they do not move independently, and the run ended on one root everywhere (seed 0 started positive on 86% of the interval and ended `+`; on other seeds a network positive on less than half also ended `+`). So the start decides, but through the whole network, not point by point. One network can hold `+sqrt(x)` on part of the interval and `-sqrt(x)` on the rest if it starts that way (`--start piecewise`): the loss is the same for both roots and pays only for the steep jump between them."
+ },
+ "teeth": {
+  "explain": "At the finest zoom the curve is a sawtooth: along each tooth, about 0.06 wide in `vy`, the miss distance rises with the gradient's slope (about +1.2 at 7), then drops by about 0.11 where the bounce moves from one time step to the next. The gradient is the slope of a tooth, exact for the simulator as written, and positive at every point between 6.9 and 7.1. The finite difference over ±0.2 spans several teeth and gives the slope of the curve seen from afar, about -0.5: down. `landscape.png` samples every 0.05, about once per tooth, so it shows only the slope from afar and none of the teeth. Gradient descent follows the teeth: it climbs each one backwards, towards the start of the tooth, and stops at its foot, one of many local minima.",
+  "guide": [
+   "At the finest zoom, does the curve go up or down along a piece, and what happens at the end of a piece?",
+   "The gradient is computed at one `vy`, with the bounce in a fixed step. Which piece of the curve does it describe?",
+   "The two extra simulations are 0.2 either side. How many pieces lie between them?"
+  ]
+ },
+ "two_views_q": {
+  "explain": "Two: the hidden scene (squares top-left and bottom-right) and its mirror (top-right and bottom-left) give the same sums from above and from the side, and so do mixtures that put half of each square in each place if density can be fractional. A diagonal view tells them apart: the hidden scene puts its density on the main diagonal, the mirror on the other one. A fit that only matches the two given projections can return any of these scenes, or a blend: which one it returns is decided by something other than the data, such as where it started and how the scene is represented. That is the question of the next pages.",
+  "guide": [
+   "Count, for your sketch, what is seen from above in each column and from the side in each row.",
+   "Move the two squares to the other two corners. Count again.",
+   "With the third view on, where does each scene put its density along the diagonals?"
+  ]
+ },
+ "pinn_fade": {
+  "explain": "\"Right at first, then fading\": it follows the true motion for a while and then settles near zero, as the six-swing network did. It satisfies the start exactly, so it pays only the law term, and only where the envelope changes. Where the envelope is flat, either 1 (the true motion) or 0 (zero), the law holds exactly. A slow fade costs little: the law term of the fade is a few thousandths, like the final loss of the run, while the error against the true motion is about 0.5 to 0.6. The loss sees how badly the law is broken at each moment; it cannot see that the motion has died out, because zero also obeys the law.",
+  "guide": [
+   "Press \"zero everywhere\": which term does it pay? Then \"the true motion\".",
+   "Now the fade: where on the time axis does `u'' + w^2 u` stop being zero?",
+   "Make the fade slower. What happens to the law term, and to the error?"
+  ]
+ },
+ "my_wind_why": {
+  "explain": "With no drag the wind appears only in the term `c (v - w) |v - w|`, which is multiplied by `c = 0`: the flight does not depend on the wind at all, and the gradient is exactly (0, 0). With drag 0.08 it is about (0.99, 0.99) for x + y at the end. A ball so heavy that drag is negligible carries almost no information about the wind: the gradient is tiny, and the recorded noise would swamp it, whatever the optimiser. The starter has no gradient at all: the wind never enters the computation, so autograd has no path from the end point back to it (torch reports None, or an error). A gradient of zero is an answer, 'a small change of the wind changes nothing here'; no gradient means the wind is not an input of the program as written. The same happens when the wind passes through float() or .item(). Written as an extra acceleration, the wind is still an input and the calm flight is unchanged, so the first two checks pass, but it is a different physics from the one that made the recording: the best fit of that model is about (-2.19, -0.26), 0.86 from the hidden (-3, 0), and the mismatch stays about twenty times the noise.",
+  "guide": [
+   "Write the acceleration with `c = 0`. Is the wind still in it?",
+   "What does torch.autograd.grad say when the quantity you differentiate was computed without the tensor you differentiate with respect to?",
+   "Compare the recorded flight's physics (drag on the relative velocity) with a constant push. Can a constant push reproduce a drag that depends on the speed?"
+  ]
+ },
+ "my_renderer_why": {
+  "explain": "Measured with the checker: one soft-edged disc, brightness `sigmoid((r - |p - c|) / s)`, started at the centre of the picture with radius 0.5, plus 48 Gaussians (293 numbers) reaches 40.4 dB against 30.4 for 50 Gaussians, about 10 dB more. The same disc with a hard edge passes no gradient to its centre or radius and stays at 30.5 dB. The soft disc started at a corner, (0.6, 0.6) with radius 0.2, ends at 30.0 dB; started at the centre with radius 0.1, at 29.8 dB; at (0.7, -0.7) with radius 0.5, at 30.2 dB. So both matter: the shape gives an edge that Gaussians cannot draw, and the start decides whether the gradient finds the picture's disc. The parameters of the edge get a gradient only from pixels near the edge, where the sigmoid changes; a disc whose edge lies far from the picture's edge sees nothing that pulls it there, and the Gaussians fill in for it instead. This is Part 1's floor again: a hard edge has a derivative of zero almost everywhere, and a soft one has a useful derivative only near the edge. 3D Gaussian splatting starts its Gaussians from the points found by structure from motion, a separate method that matches features across the photographs and triangulates them, and it adds and removes Gaussians while fitting.",
+  "guide": [
+   "Compare the decibels of your renderer with the disc started at the picture's disc and started elsewhere.",
+   "Where in the picture does the brightness of a soft disc change when its radius changes slightly?",
+   "Which pixels would have to be wrong for the gradient to move a disc that starts in a corner?",
+   "3D Gaussian splatting needs somewhere to start its Gaussians. Where could it get a rough cloud of points from photographs?"
+  ]
+ }
+}

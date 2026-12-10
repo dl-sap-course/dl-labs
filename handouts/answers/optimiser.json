@@ -1,0 +1,156 @@
+{
+ "warmup_guess": {
+  "answers": [
+   0.8,
+   1.6
+  ],
+  "tolerance": [
+   0.02,
+   0.02
+  ],
+  "explain": "Descent only visits `t * (1, 2)`. On the line: `t + 2 * 2t = 5t = 4`, so `t = 0.8` and descent stops at `(0.8, 1.6)`.",
+  "guide": [
+   "Every point descent visits has the form `t * (1, 2)`, that is `(t, 2 * t)`, for some number `t`.",
+   "Descent stops when it reaches the line, that is when `(t, 2 * t)` satisfies `x + 2y = 4`.",
+   "Substitute: `t + 2 * 2t = 5t`. For which `t` is `5t = 4`?",
+   "With `t = 0.8`, the point is `(0.8, 1.6)`."
+  ]
+ },
+ "warmup": {
+  "explain": "Yes: `(0.8, 1.6)` is the solution closest to the origin. Descent from `(0, 0)` only moves along `(1, 2)`, and the line through the origin in that direction meets the line of solutions at one point only, so it cannot stop anywhere else. That point is the closest because `(1, 2)` is at a right angle to the line `x + 2y = 4` (its coefficients are the line's normal): the shortest way from the origin to a line is at a right angle to it.",
+  "guide": [
+   "Look where the figure's path ended and where the closest solution is marked. Are they the same point?",
+   "Descent from `(0, 0)` only moves along `(1, 2)`. How many points does the line through the origin in that direction share with the line of solutions?",
+   "Why is that point the closest one? Compare the direction `(1, 2)` with the direction of the line `x + 2y = 4`: what angle do they make?"
+  ]
+ },
+ "small": {
+  "explain": "Every gradient `A^T (A w - b)` is a combination of the rows of `A`, so from zero the weights never leave that subspace, and the only exact solution in it is the minimum-norm one: descent from zero lands on it (distance 0, test error 3.59). From the large random start, the start's part outside the rows is never touched: in the figure its path is horizontal, and it lands on the line of solutions far above the smallest one (distance 8.86, test error 82). Adam divides each coordinate of the gradient by its own number, so in its first steps every coordinate moves by about η times its sign, and the sign pattern of a combination of rows is almost never a combination of rows. Each Adam step therefore adds to the other part too: its path lifts off the axis, and what it put there stays once the training error is near zero (0.56 in the figure). It ends on the line of solutions but above the smallest one, with test error 4.40, worse than not training at all (3.96). The smallest solution is the least bad here, not good: 20 examples cannot pin down 100 weights. The order is the same on three seeds.",
+  "guide": [
+   "In the figure, which coordinate of descent from zero stayed at 0 for the whole run?",
+   "A step of descent is a combination of the 20 rows, so it only changes the part of `w` along the rows. What happens to the other part during training?",
+   "Every exact solution has the same part along the rows. Among them, which has the smallest norm, and where does descent from zero end?",
+   "The random start began with a large other part. Could any step remove it?",
+   "Adam: in its first steps it moves every coordinate by about η times the sign of that coordinate of the gradient (see [Adam's first step](#part-2/adam_first_step)). Is that sign pattern a combination of the rows? If not, what does each Adam step add to the other part?"
+  ]
+ },
+ "sgd_rows": {
+  "explain": "At the smallest solution, like full-batch descent from zero (distance 0.00, test error 3.59, the same weights in `weights.png`). Each step is the gradient of 4 of the equations, `A_B^T (A_B w - b_B)`: a combination of 4 of the rows of `A`, so still a combination of the 20 rows. From zero, stochastic descent never leaves the span of the rows either, and the only exact solution there is the minimum-norm one. It reaches it exactly because every equation can be met at once (interpolation): at the solution every mini-batch's gradient is zero, so the noise of the batches vanishes there. From the large random start it would keep the start's other part, like full-batch descent. The batches change the path, not where it ends.",
+  "guide": [
+   "A mini-batch of 4 examples gives the gradient of 4 equations: which rows of the data appear in it?",
+   "Those 4 rows are among the 20 rows. So is each stochastic step still a combination of the 20 rows?",
+   "Starting from zero, which part of `w` does stochastic descent never change, then? Compare with the full-batch run of the same start."
+  ]
+ },
+ "lr_guess": {
+  "answers": [
+   0.02
+  ],
+  "tolerance": [
+   0.0005
+  ],
+  "explain": "`η · 50 · 1 = 1`, so `η = 1 / 50 = 0.02` lands exactly on 0. A larger `η` overshoots to the other side; the first step lands at `1 - 50 η`, closer to 0 than 1 while `1 - 50 η > -1`, so up to `η = 2 / 50 = 0.04`: two divided by the curvature, the limit `2 / λ_max` of Lecture 5 notes, §2.2, for one weight.",
+  "guide": [
+   "At `w = 1` the slope is 50, so one step moves `w` by `η * 50 * 1`.",
+   "To land on `w = 0` from `w = 1`, the step must have length 1.",
+   "Solve `η * 50 = 1`."
+  ]
+ },
+ "adam_first": {
+  "explain": "On the first step the corrected averages are `m̂ = g` and `v̂ = g²`, so the step is `η · g / |g|`: exactly the learning rate, towards the bottom, whatever the size of `g` (the division by √v̂ removes it; the ε of `10^-8` matters only for a gradient as small as itself). That is Exercise 4 of the Lecture 5 notes on one step. From a distance `d` the step lands at distance `|d - η|`, which is larger than `d` only when `η > 2 d`. The curvature does not enter: on a bowl with `c = 1,000`, plain descent with `η = 0.01` lands farther from the bottom from any distance (`η c = 10 > 2`), while Adam's first step is still 0.01 and safe as long as the bottom is more than 0.005 away. What decides is the learning rate against the distance to the bottom: far from it Adam is safe at any curvature, close to it (`d < η / 2`) it overshoots at any curvature. It holds for the first step: later, as `v̂` shrinks, Adam's own learning rate per weight grows and it can meet a curvature limit of its own (the note under the question).",
+  "guide": [
+   "On the first step, the two running averages start from zero and are corrected for that start. What are the corrected averages, m̂ and v̂ in the table, equal to on step 1?",
+   "Put them in the step `η * m̂ / (√v̂ + ε)`. What is `g` divided by `√(g^2)`? So how long is the step, and in which direction?",
+   "Start at distance `d` from the bottom and move `η` towards it. Where do you land, and when is that farther from the bottom than `d`?",
+   "Did `c` appear anywhere in your answer? Which two numbers did?"
+  ]
+ },
+ "step_size": {
+  "explain": "How sharp a region training can stay in. In the valley the limit is the smaller of `2 / 25` and `2 / 1`, so 0.08: 0.076 reaches the bottom in 59 steps, zigzagging across the valley, and 0.081 diverges across it. In the network, learning rate 0.5 starts above its limit 4 (sharpness 4.6), falls to about 4 within a few hundred steps, and then stays just above it (between 4.0 and 4.4) while the loss keeps falling: the edge of stability.",
+  "guide": [
+   "In the valley, which of your two learning rates was below `2 / 25` and which above?",
+   "In the network, where did the sharpness end compared with `2 / η`? And where did it start?",
+   "So the learning rate sets an upper limit: on what property of the region where training can stay?"
+  ]
+ },
+ "peak": {
+  "explain": "The lecture's curve holds here: at 100 features exactly one solution fits the 100 noisy points, and it is wild (test error 12.1, against 0.38 at 60 and 0.07 at 3,000). With no noise a peak remains at 100 features (3.5 against 0.22 at 60; on two other seeds 28 and 15): what the nearly singular feature matrix multiplies is then the part of the linear target that 100 random ReLU features cannot represent, which acts like noise. With 200 points the peak moves to 200 features (24.8) and 100 features is unremarkable (0.20), as the lecture says: the threshold is set by the number of training points. Far past the peak, the 200-point fit is worse: 0.13 against 0.07 at 3,000 features (seeds 1 and 2: 0.09 against 0.06, 0.12 against 0.08), and on seed 0 at 300 and 1,000 features too. The whole descent after the peak moved to the right with it: 3,000 features are 30 times 100 points but only 15 times 200, so the 200-point fit is nearer its threshold, where the minimum-norm fit still magnifies the noise. At a fixed model size, more data can hurt a minimum-norm interpolator (Nakkiran et al., 2020); with more features, or a penalty, it helps again. Ridge 1, if you ran it, removes the peak (0.26 at 100).",
+  "guide": [
+   "In the noise-free run, was there still a peak at 100 features? Compare the row of 100 features with its neighbours, 90 and 110.",
+   "100 random ReLU features cannot represent the linear rule exactly. The part they cannot represent is still in the targets: for the single exact fit, how does that part differ from noise?",
+   "With 200 training points, where was the peak? Compare the rows from 300 to 3,000 features of the two runs with noise: where does each curve stand relative to its own peak?",
+   "At 3,000 features, how many times the number of training points is each run? Which fit is closer to having exactly one solution?"
+  ]
+ },
+ "decides": {
+  "explain": "Here, weight decay, within 5,000 steps (seed 0): with none, 0.1 or 0.3 it does not generalise in 5,000 steps, with 1 test accuracy passes 95% at step 4,400, with 3 at 2,200, and with 10 the network cannot fit the training set. In general the share of pairs used for training and the loss also matter (Power et al., 2022), and one sweep cannot separate them. Why it happens is disputed.",
+  "guide": [
+   "Compare the runs of the class sweep: which weight decays generalised within 5,000 steps, and which did not?",
+   "With a larger weight decay, did generalisation come earlier or later? And with the largest one, did the network still fit the training pairs?",
+   "Besides weight decay, what else in the set-up could change the answer? Think of how many pairs were used for training."
+  ]
+ },
+ "objectives_q": {
+  "explain": "No smooth trade-off at width 1, unlike the two bowls: one task is learned and the other ignored (0.005 / 0.49 at equal weights), and with the default seed, moving the weight from 0.35 to 0.65 switches which one (on other seeds one task can win at both weights: the network picks one task, and which one depends on the weight and on the start). The two bowls are convex; a network's losses are not, and one shared unit cannot hold two unrelated features, so there is no halfway point to settle at. Whether the objectives conflict depends on capacity: 4 units fit both at both weights. Multiplying one loss by 100 is a weight: 0.5 and 50 are, after dividing by 50.5, weights of about 0.01 and 0.99, so the network ignores task 1 (0.505 / 0.002).",
+  "guide": [
+   "With one unit and equal weights, were both tasks learned halfway, as with the two bowls? Look at the two errors.",
+   "When you moved the weight from 0.35 to 0.65 with one unit, did the network change gradually or switch from one task to the other?",
+   "With 4 units, did the two tasks still compete?",
+   "With the second loss multiplied by 100: dividing the loss by 50.5 gave which weights on the original losses?"
+  ]
+ },
+ "audit": {
+  "explain": "Ten passes with batch 16 make sixteen times as many updates as ten passes with batch 256. The table compares training budgets, not batch sizes.",
+  "guide": [
+   "One epoch is one pass over the 2,000 digits. How many batches of 16 is that, and how many batches of 256?",
+   "Each batch is one update. In 10 epochs, how many updates did each run make?",
+   "So two things changed at once between the columns. Which one does the conclusion name, and which one does it leave out?"
+  ]
+ },
+ "report": {
+  "explain": "Batch 256 with 1,250 updates: 88.9 / 89.6 / 91.8% at learning rates 0.02 / 0.1 / 0.5, against 88.8 / 90.5 / 92.7% for batch 16 (10 epochs). Almost the whole gap was under-training. The fair run processed sixteen times as many images: say so.",
+  "guide": [
+   "With the same number of updates, how far is batch 256 from batch 16 now?",
+   "How many images did your batch 256 run process, compared with the batch 16 run?",
+   "A fair report states what was held equal and what was not: which one did your design hold equal, and what did it change instead?"
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`w' = (1 - η c) w`; `|w|` shrinks when `|1 - η c| < 1`, that is `0 < η < 2 / c`. With several directions the largest curvature decides.",
+   "The gradient is `A^T (A w - b)`: `A^T` times a vector, a combination of the rows of `A`.",
+   "From zero every iterate is a combination of rows. A solution splits into a row part and `u` with `A u = 0`; the two are at right angles, so the one with `u = 0` is the smallest, and it is the only one descent from zero can reach. Start elsewhere and the start's `u` stays for ever."
+  ]
+ },
+ "closing": {
+  "answers": "cacbb"
+ },
+ "my_rule_why": {
+  "explain": "Momentum's velocity after three steps is `v_3 = g_3 + 0.9 g_2 + 0.81 g_1`: a sum of gradients, each a combination of the 20 rows of the data (the gradient of the mean squared error is a multiple of `A^T (A w - b)`). So every step stays in the rows, the 80 other directions keep their value from the start, and from zero the only exact solution with nothing outside the rows is the smallest one: momentum passes, distance about 1e-6. Dividing coordinate by coordinate multiplies each coordinate of a combination of rows by its own number; the result is in general no longer a combination of the rows, so a part outside them builds up (about 0.56 on seed 0) and stays once the equations are fitted. The rule with one learning rate per weight fails, on every seed. From the large random start, every rule that passed ends about 8.9 from the smallest solution: the start's part outside the rows is never changed, and it is exactly that far from it.",
+  "guide": [
+   "Write `v_1`, then `v_2 = 0.9 v_1 + g_2`, then `v_3`, using only `g_1`, `g_2` and `g_3`.",
+   "Each `g` is the gradient of the mean squared error: a multiple of `A^T (A w - b)`. In which 20 directions does such a vector lie?",
+   "Take a vector that is a combination of the rows and divide its first coordinate by 2 and its second by 5. Is it still a combination of the rows, in general?",
+   "From the large start, which part of `w` does a rule that stays in the rows never change? How far is that part from the smallest solution, which has none of it?"
+  ]
+ },
+ "adam_rows_cost": {
+  "explain": "A rule that passes divides `m` (a combination of gradients, so of the rows) by one number shared by every weight, for example the square root of a running average of the mean of `g^2`. Its step stays in the rows, so from zero it ends at the smallest solution. What it gives up is Adam's own scale for each weight: a weight whose gradient is always a hundred times smaller moves a hundred times more slowly under such a rule, as under plain descent, while Adam divides that weight's gradient by its own small size and moves it about as fast as the others. The adaptivity per weight is exactly what takes Adam out of the rows: on this problem it costs the minimum-norm solution, on a badly scaled problem it is what makes Adam fast.",
+  "guide": [
+   "In Adam, which quantity is a combination of past gradients, and which one is divided coordinate by coordinate?",
+   "If every coordinate of `m` is divided by the same number, is the step still a combination of the rows?",
+   "Under Adam, a weight whose gradients are always 100 times smaller: what is `m / sqrt(v)` for it, compared with the others?",
+   "And under your rule, where every weight is divided by the same number?"
+  ]
+ },
+ "own_direction_report": {
+  "explain": "Measured on seeds 0, 1 and 2 at width 2. PCGrad (task 1 / task 2): 0.005 / 0.007, 0.006 / 0.011, 0.006 / 0.009. MGDA, the shortest combination: 0.020 / 0.072, 0.014 / 0.024, 0.021 / 0.006: both tasks learned on every seed, but worse than PCGrad on most losses. Weighted sums: 0.35 gives up task 1 on seeds 0 and 1 (0.334), 0.5 on seed 0 (0.331), 0.65 gives up task 2 on seed 1 (0.484). Neither PCGrad nor MGDA ever steps against a task, so neither can sacrifice one for the other, which is what a fixed weight does on some seeds. MGDA's step shrinks when the gradients nearly oppose (the shortest combination is short), so it moves slowly where they conflict. With three seeds, a fair claim is \"never gave up a task on three seeds, and was worse than PCGrad on most losses\", not \"MGDA is worse than PCGrad\" in general: one network, one pair of tasks, one learning rate.",
+  "guide": [
+   "For each run, write both losses next to PCGrad's on the same seed.",
+   "Which runs gave up one task (a loss near 0.3 to 0.5, the score of predicting the average)? Which method did that?",
+   "What does the first check of check_combine guarantee about a step? Can such a step raise one task's loss to lower the other?",
+   "How long is the shortest combination of two gradients that nearly oppose each other? What does that do to the size of the step?",
+   "What changes between your runs and the claim you would like to make: how many networks, tasks, seeds?"
+  ]
+ }
+}
