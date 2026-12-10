@@ -100,12 +100,12 @@ def main(argv=None) -> dict:
             for key, value in (("step", step), ("task 1", loss1.item()), ("task 2", loss2.item() / args.scale_task_2)):
                 history[key].append(value)
     l1, l2 = loss1.item(), loss2.item() / args.scale_task_2
-    curves_and_points(run.path("losses.png"), f"shared layer of {args.width} unit{"" if args.width == 1 else "s"}, weight on task 1: {args.weight:g}" + (f", task 2 loss x {args.scale_task_2:g}" if args.scale_task_2 != 1 else ""),
+    curves_and_points(run.path("losses.png"), f"shared layer of {args.width} unit{'' if args.width == 1 else 's'}, weight on task 1: {args.weight:g}" + (f", task 2 loss x {args.scale_task_2:g}" if args.scale_task_2 != 1 else ""),
                       {"predicting the mean (about 0.5)": ([1, args.train_steps], [0.5, 0.5])},
                       curves={"task 1": (history["step"], history["task 1"]), "task 2": (history["step"], history["task 2"])}, xlabel="training step", ylabel="error (MSE) on each task")
     mean_cosine = sum(cosines) / len(cosines)
     how = f"your combine, {args.combine}" if args.combine else "gradient surgery" if args.surgery else f"weights {args.weight:g} and {1 - args.weight:g}"
-    print(f"shared layer: {args.width} unit{"" if args.width == 1 else "s"}   combination: {how}   task 2 loss multiplied by: {args.scale_task_2:g}   device: {device}")
+    print(f"shared layer: {args.width} unit{'' if args.width == 1 else 's'}   combination: {how}   task 2 loss multiplied by: {args.scale_task_2:g}   device: {device}")
     print(f"loss on task 1: {l1:.3f}     loss on task 2: {l2:.3f}     (predicting the average would score about 0.5 on each)")
     print(f"average cosine between the two tasks' gradients on the shared weights: {mean_cosine:+.2f}   (-1 = exactly opposed)")
     return run.finish({"loss_task_1": round(l1, 4), "loss_task_2": round(l2, 4), "mean_gradient_cosine": round(mean_cosine, 3)})

@@ -84,7 +84,8 @@ ALL_PACKAGES = {"transport": ["transport"], "sequences": ["sequences"], "unmaski
 PACKAGES = {stem: packages for stem, packages in ALL_PACKAGES.items() if course.released(stem)}      # the students' copy holds the labs released so far
 NOT_SETTINGS = {"seed", "name", "out", "device", "threads", "device_used", "torch", "save"}     # options that do not change what an experiment is
 TOOLS_RUN_LIKE_EXPERIMENTS = {"dllabs.tools.check_training", "dllabs.tools.check_mine", "dllabs.tools.check_rule", "dllabs.tools.check_combine",
-                              "dllabs.tools.check_attack", "dllabs.tools.check_bounds", "dllabs.tools.check_wind", "dllabs.tools.check_renderer"}     # tools that keep their results in runs/ as experiments do, so the page can start them
+                              "dllabs.tools.check_attack", "dllabs.tools.check_bounds", "dllabs.tools.check_wind", "dllabs.tools.check_renderer",
+                              "dllabs.tools.check_stopping"}     # tools that keep their results in runs/ as experiments do, so the page can start them
 PREDICT_FORM = re.compile(r"\s*<!--\s*predict:\s*(.*?)\s*-->\s*$")     # "<!-- predict: number key=accuracy unit=% -->" at the end of a Predict bullet
 
 

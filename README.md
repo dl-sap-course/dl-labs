@@ -8,12 +8,13 @@ The labs are released one session at a time. **Released so far:**
 
 ## Set it up, once
 
-You need Python 3.10 or newer and git. A GPU is not needed: the experiments are sized for a laptop CPU.
+You need Python 3.10 or newer and git; take 3.11 or 3.12 if you can, since the exam project's kit needs 3.11 or newer. A GPU is not needed: the experiments are sized for a laptop CPU.
 
 ```bash
 git clone https://github.com/dl-sap-course/dl-labs dl-labs
 cd dl-labs
 python -m venv .venv && source .venv/bin/activate      # on Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip                     # an old pip cannot install the CPU build of PyTorch
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # Linux without an NVIDIA GPU only: see below
 pip install -e .
 python -m dllabs.tools.selfcheck                         # is this computer ready, and how fast is it?
