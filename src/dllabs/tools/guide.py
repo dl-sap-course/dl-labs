@@ -683,7 +683,11 @@ def experiment_name(module_name: str) -> str | None:
 def expected_settings(module_name: str, args: list[str]) -> dict | None:
     """The settings a run of this command records in its config.json, as JSON gives them back."""
     try:
-        return json.loads(json.dumps(settings(vars(importlib.import_module(module_name).parse_args(args)))))
+        import contextlib
+        import io
+        with contextlib.redirect_stderr(io.StringIO()):          # a checker without its file argument: no usage message in the terminal
+            parsed = importlib.import_module(module_name).parse_args(args)
+        return json.loads(json.dumps(settings(vars(parsed))))
     except SystemExit:
         return None
 
@@ -1486,7 +1490,10 @@ def stop_run(job_id: str) -> None:
 
 
 def defaults_of(module_name: str) -> dict:
-    return settings(vars(importlib.import_module(module_name).parse_args([])))
+    import contextlib
+    import io
+    with contextlib.redirect_stderr(io.StringIO()):              # a checker without its file argument: no usage message in the terminal
+        return settings(vars(importlib.import_module(module_name).parse_args([])))
 
 
 def flags_of(module_name: str) -> tuple[dict, set]:
@@ -1498,8 +1505,11 @@ def flags_of(module_name: str) -> tuple[dict, set]:
         seen.append(self)
         return original(self, *args, **kwargs)
     argparse.ArgumentParser.parse_args = grab
+    import contextlib
+    import io
     try:
-        importlib.import_module(module_name).parse_args([])
+        with contextlib.redirect_stderr(io.StringIO()):          # a checker without its file argument: no usage message in the terminal
+            importlib.import_module(module_name).parse_args([])
     finally:
         argparse.ArgumentParser.parse_args = original
     flags, hidden = {}, set()
