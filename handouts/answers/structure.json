@@ -1,0 +1,111 @@
+{
+ "warmup": {
+  "answers": [
+   1.5,
+   3,
+   4.5,
+   3
+  ],
+  "tolerance": [
+   0.01,
+   0.01,
+   0.01,
+   0.05
+  ],
+  "explain": "Node 1: `(0 + 3) / 2 = 1.5`; node 2: `(0 + 3 + 6) / 3 = 3`; node 3: `(3 + 6) / 2 = 4.5`. After many rounds all three hold the same number, a weighted average in which better-connected nodes count more: `(2 * 0 + 3 * 3 + 2 * 6) / 7 = 3`. Renumbering as 3 - 1 - 2 changes only the names: each node still averages over the same neighbours.",
+  "guide": [
+   "Node 1 has one neighbour, node 2. Which numbers does node 1 average, and how many are they?",
+   "Node 2 has two neighbours. Average three numbers.",
+   "After many rounds the numbers stop changing: every node holds the same value. Is it the plain average of 0, 3 and 6? Each node's number is counted once in its own average and once in each neighbour's: node 2 appears in three averages, nodes 1 and 3 in two.",
+   "For question 3, write down who is joined to whom after renumbering. Has any node gained or lost a neighbour?"
+  ]
+ },
+ "assumption": {
+  "explain": "It assumes that nodes joined by an edge tend to share a label (homophily): then averaging over the neighbours averages mostly same-group numbers, keeps the group's centre and shrinks the noise. With the edges at random half of a node's neighbours come from the other group, the centres cancel in the average and only noise is left, so two layers do no better than a node on its own (56.1% against 58.3% here). Graphs where the assumption fails: buyers and sellers, a protein and the molecules it binds, dating networks, words and the documents they occur in (heterophily). After two layers a node's answer depends on the nodes up to two edges away: its neighbours and their neighbours.",
+  "guide": [
+   "In Part 1, what made averaging over the neighbours help? What did most neighbours have in common with the node?",
+   "Think of a network where people are mostly linked to people unlike them. What would averaging do there?",
+   "Each layer mixes in the direct neighbours' vectors. After the second layer, which nodes have reached a node's vector?"
+  ]
+ },
+ "depth": {
+  "explain": "The depth. The run without edges has no averaging at all and failed exactly like the 32-layer run (48.9%, 60% of the labelled nodes fitted), so the depth alone is enough to break it. The averaging-only run has the averaging and no depth, and it kept the groups apart (7.3 times farther apart than a node is from its group's centre) and classified 98.3%: the averaging alone is not enough. In `layers.png` of the plain 32-layer run both distances fall by about ten every two layers and reach about 1e-8 near layer 15 or 16, then stay at rounding noise: the signal has vanished, not blurred. The residual run (98.3%) added the identity path `h + layer(h)`. A deep convolutional network also has an initialisation scaled for ReLU (He initialisation, lecture 5.5) and normalisation layers (batch normalisation, lecture 6.4); this network has neither.",
+  "guide": [
+   "Make a small table: for each of the two control runs, was the averaging there? Were the 32 learned layers there? Did it fail?",
+   "A suspect is enough to make the network fail if the run that keeps only that suspect fails. Which run keeps only the averaging, and which keeps only the depth?",
+   "In `layers.png` of the plain run, find the layer where the blue and orange lines stop falling and start to wobble. What size are they there?",
+   "Lecture 5.5 is about the scale of the initial weights; lecture 6.4 adds a layer that rescales the activations. Which of these does `GraphNetwork` have?"
+  ]
+ },
+ "marked": {
+  "answers": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "tolerance": [
+   0.01,
+   0.01,
+   0.01,
+   0.01
+  ],
+  "explain": "Graph A: the marked node holds `2 + 1 + 1 = 4`, its two neighbours `1 + 2 + 1 = 4`, the three others `1 + 1 + 1 = 3`: three nodes hold 4 and three hold 3. Graph B: in the triangle with the mark every node is a neighbour of the mark, so all three hold 4; in the other triangle all three hold 3. Three and three again. The same collection of numbers in both graphs.",
+  "guide": [
+   "Start with the marked node itself: its own number plus its two neighbours'.",
+   "Now a neighbour of the mark: one of its neighbours is the mark.",
+   "In graph A, which nodes have no neighbour that is marked? In graph B, which triangle has no mark at all?"
+  ]
+ },
+ "rings": {
+  "explain": "With no mark the two outputs are equal (loss 0.693, which is ln 2, the loss of guessing between two classes) and `graphs.png` shows every node of both graphs in the same colour. More training cannot change that: every node of both graphs has two neighbours, each with two neighbours, and so on, so with identical inputs the two computations are the same at every layer and for any weights, and so is the sum read out. A mark breaks the symmetry: from the second layer on, a node can carry how far it is from the mark, and the ring has nodes two and three edges from it while a triangle has none. With one layer the two graphs hold the same multiset of numbers (three 4s and three 3s, your counts), so the same embeddings and the same sum. For molecules: plain message passing cannot count or detect rings in general (the limit of the Weisfeiler-Lehman test), so chemists add features such as ring membership or use more expressive networks.",
+  "guide": [
+   "Look at the colours in `graphs.png` of the unmarked run: do any two nodes differ, within a graph or between the graphs?",
+   "Training changes the weights. Is there a choice of weights for which a node of A and a node of B would compute different things, when every node sees the same neighbourhood?",
+   "For the mark: use your counts. After one layer, what collection of numbers does each graph hold? After two, is there a node of A whose neighbourhood no node of B has?"
+  ]
+ },
+ "limit": {
+  "explain": "A reference in three lines: `with torch.no_grad(): return (model(images) - model(torch.rot90(images, 1, dims=(2, 3)))).abs().max().item()`. The plain untrained model changes by about 0.03 to 0.05, on outputs of size 0.11 to 0.19; the built-in one by 1.5e-8 to 3e-8, never exactly 0, because the four orientations are added in another order and floating-point addition is not exactly associative. So a test with `==` or `torch.equal` rejects the correct model, and a fixed limit of 0.05 accepts the plain one. A limit relative to the size of the outputs, or `torch.allclose`, separates the two on every seed. Judge a test on one case that must fail and one that must pass.",
+  "guide": [
+   "What change would a model with an exact guarantee show, in exact arithmetic? And on a computer, where each addition rounds?",
+   "How large are the outputs of an untrained model? A change of 0.01 means something different for outputs of size 0.1 and of size 100.",
+   "Choose a limit that a correct model passes and the plain model fails, whatever the size of the outputs."
+  ]
+ },
+ "own_test": {
+  "explain": "Rubric. A good answer says which verdict each model got and whether the model or the test was at fault. The built-in model changes by about 1.5e-8 to 3e-8, not 0, because the four orientations are summed in another order and floating-point addition is not exactly associative: a test with `==` rejects a correct model. The plain untrained model changes by 0.03 to 0.05 on outputs of 0.11 to 0.19, so a fixed limit near 0.05 can pass it. A sound limit is relative to the size of the outputs (or `torch.allclose`), and the test should be judged on one case that must fail and one that must pass.",
+  "guide": [
+   "Which model failed or passed your test? Write down the number your function printed for each.",
+   "The built-in model averages four outputs. Is the order of the four additions the same for an image and for its rotation?",
+   "Compare your limit with the size of the outputs themselves: is the plain model's change small or large next to its outputs?"
+  ]
+ },
+ "symmetry_price": {
+  "explain": "On trained models the outputs are about 100 times larger (the largest about 24) and so is the rounding: the built-in model changes by about 2e-6 under a quarter turn, against 1.5e-8 untrained. A fixed limit set on untrained outputs, such as 1e-6, fails it; the limit should be relative to the size of the outputs (or `torch.allclose` with a relative tolerance). The guarantee is the built-in model's, exact up to rounding, and only for the four quarter turns: at 45 degrees it has nothing (41.2%, against 80.2% for the plain network trained on any angle). Every remedy costs on upright digits: the plain network reaches 94.8%, with quarter-turn augmentation 84.7%, the built-in model 88.8%, any-angle augmentation 78.2%. It must cost: a 6 turned by 180 degrees is a 9, so a model that cannot tell an image from its half turn cannot tell those two digits apart, and rotation symmetry is partly the wrong assumption for digits.",
+  "guide": [
+   "Read the last line of the built-in run and compare it with the number your own test printed for the untrained built-in model. How many times larger is it?",
+   "Is that change a failure of the guarantee, or rounding on larger outputs? What would a limit relative to the outputs say?",
+   "For the cost: put the upright accuracy of every run next to the plain network's. Then look at `digits.png`: what does a model that cannot change its answer under a half turn have to say about a 6 and a 9?"
+  ]
+ },
+ "extra_rows": {
+  "explain": "At 45 degrees the combination is the best of all the runs (85.5%, against 80.2% for any-angle augmentation alone and 41.2% for the built-in model alone): the construction covers the quarter turns exactly, and augmentation covers the angles between them. The plain network averaged at test time has the same guarantee as the built-in model (its output changes by about 2e-6, rounding, under a quarter turn), because the guarantee comes from the construction, not from the training. Its accuracy on quarter turns rises from 82.7% to 88.4%, still 0.4 points behind the built-in model (88.8%); on seeds 1 and 2 the gap is 2.7 and 2.6 points.",
+  "guide": [
+   "Put the 45-degree accuracies of the any-angle run, the built-in run and the combination side by side.",
+   "The derivation shows the guarantee holds for any `g`. Does it matter for the guarantee how `g` was trained?",
+   "Compare the quarter-turn accuracy of the averaged run with the plain run with quarter-turn augmentation, and with the built-in run."
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`f(R x) = (g(R x) + g(R^2 x) + g(R^3 x) + g(R^4 x)) / 4`. The last term is `g(x)`, because `R^4 x = x`, so these are the four terms of `f(x)` in another order. Used: turning the set of four orientations gives the same set (the four turns form a group).",
+   "No. It holds for any `g`, also untrained. Invariance is a property of the construction, not of the weights, and says nothing about accuracy.",
+   "A 45 degree turn gives four orientations that are not among the original four, so the sum is a different sum. Repair: average over eight orientations, or over all angles, which needs interpolation and is no longer exact on a pixel grid. The cost grows with the size of the group.",
+   "The sum, or the average, over neighbours: it does not depend on the order in which the neighbours are listed. Summing over a set is to permutations what averaging over orientations is to rotations."
+  ]
+ },
+ "closing": {
+  "answers": "bdcab"
+ }
+}

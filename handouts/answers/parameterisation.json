@@ -1,0 +1,84 @@
+{
+ "warmup": {
+  "explain": "First pass: one slow wave, one period between 0 and 1; the fast ripple, sixteen periods, comes second. A network can be asked for a value at any coordinate, including between the 64 samples, and it can be differentiated with respect to the coordinate; a list of 64 numbers can do neither.",
+  "guide": [
+   "Look at the figure from far away, as if blurred: what is left of the signal?",
+   "The fast ripple goes up and down 16 times; the slow wave once. Which one sets where the signal is on average over a short stretch?",
+   "For question 2: the list holds 64 values at 64 fixed points. What would you have to do to get a value at x = 0.013, between two samples?",
+   "A network is a function of x: it can be evaluated at any x, and differentiated with respect to x. Which of these can the list do?"
+  ]
+ },
+ "encoding": {
+  "explain": "The network and its training are the same; only the input changed. Sines and cosines of many frequencies make fast detail a simple function of the input: points 1/32 apart, whose raw coordinates differ by 0.03, get features whose phases differ by 0.5 to 2 radians. So the fast wave is learned almost as early as the slow ones: the 16-period wave is 0.10 drawn at step 10, 0.50 at step 30 and 0.99 at step 100 (seed 0; 0.99 to 1.00 on seeds 0, 1 and 2) (Tancik et al., 2020). At step 10 the slow waves even overshoot (the 1-period wave 1.24). That is the direction the SAM supplement (§2.3) gives; how much sooner is what the run measures. Without the encoding the plain network first draws a straight line (every wave 0.01 to 0.06 up to step 300, and `fit.png` at step 100), then the 1- and 4-period waves together (0.80 and 0.74 at step 1,000, 0.88 and 0.98 at step 3,000), while the 16-period wave is not drawn within 3,000 steps (0.02). So the 4-period wave came late, not never; and so does the 16-period one, given time: with `--train-steps 10000` it is 0.75 drawn at step 10,000. That is spectral bias (Rahaman et al., 2019), a learning speed: three layers of 128 units can represent the fast wave, and the encoding changes how soon it is learned, not what can be represented.",
+  "guide": [
+   "Look at the plain run's row for the 4-period wave: at which step does it pass 0.8?",
+   "So for the 4-period wave, was the difficulty 'late' or 'never'?",
+   "With Fourier features the network is the same multilayer perceptron, with the same number of weights. Could the plain network represent a fast wave at all, if it were given enough steps?",
+   "The encoding made the fast wave reachable in 100 steps instead of not within 3,000. Is that a change in what can be represented, or in what is learned first?"
+  ]
+ },
+ "triangle": {
+  "explain": "Only the run with Fourier features learns the wave (error under 0.001 by step 100; the plain network ends at 0.084, the score of predicting the mean). Three layers of 128 units can represent the wave many times over, so this network does not fail for lack of size: it runs out of time on fine detail, which a plain network learns last (spectral bias), and the encoding removes that. The 16-unit network of the lab \"Inductive bias\" fails for a related but different reason: most of its bends start outside the interval and gradient descent does not move them in (with 512 units, enough bends start inside and it reaches 0.010). Can represent is not can learn, in both cases.",
+  "guide": [
+   "The plain network of this lab has three layers of 128 units. Is it too small to draw 16 straight pieces?",
+   "Compare its final error with the error of predicting the mean (0.084). What has it learned of the wave?",
+   "The triangle wave has 8 teeth: is it slow or fast detail, in the sense of Part 1?",
+   "The same network with Fourier features learns it within 100 steps. So is the plain network's problem what it can represent, or what it reaches in 3,000 steps?"
+  ]
+ },
+ "scale": {
+  "explain": "Too low a scale cannot represent the detail: the edge stays blurred (scale 2: 16.0 dB on held-out pixels). Too high a scale fits the training pixels and returns noise between them, which only the held-out pixels show (scale 80: 19.8 dB on training pixels, 3.2 held out; 3.8 and 3.6 on seeds 1 and 2): a speckle. In between, scale 10 gives 22.1 dB held out, and scale 30 about the same (22.2 in one run): there is no single best scale, only a range of good ones between two failures. The held-out number shows the second problem; the training number hides it.",
+  "guide": [
+   "Look at the smallest scale you ran: are the training and held-out numbers close to each other, and are they high or low?",
+   "Now the largest scale: compare the training number with the held-out number. Which one collapsed?",
+   "At scale 80 many features turn by 0.6 to 2.5 radians from one pixel to the next. What can the output do at a held-out pixel, which the loss never looks at?",
+   "Which number would you have to watch to notice the second problem, if you had only one?"
+  ]
+ },
+ "enlarge": {
+  "explain": "Scale 10. Scale 30 fits the training grid better (35 against 28 dB) but is worse between the pixels (23.0 against 24.4 dB; the same order on seeds 0, 1 and 2, by 1.3 to 1.5 dB). Enlarging asks for values between the pixels, so judge on those. Outside the training region the field is meaningless at both scales (6 dB). Nor does the picture repeat outside the square: the frequencies of the features are random, not multiples of a common one, so the features never repeat together. With frequencies that are powers of two, as in the positional encoding of NeRF, they would, and the field would repeat with period 2.",
+  "guide": [
+   "Enlarging asks for values on the 256 x 256 grid: between the training pixels, not on them.",
+   "Compare the two runs on the training grid, then between the pixels. Do they rank the scales the same way?",
+   "A high scale can fit every training pixel and wiggle in between: which of the three numbers shows the wiggle?",
+   "So which number should decide the scale for enlarging?"
+  ]
+ },
+ "preference": {
+  "explain": "Three of the four fit smooth structure before noise, so stopping early removes noise: convolutional 26.1 dB at step 31, coordinates 27.8 at step 1,314, coordinates with Fourier features 25.5 at step 45, against 16.9 for the noisy picture. The plain coordinate network does as well as the convolutional one, so the preference is not a property of convolutions; it is the spectral bias of Part 1. Only the fixed vector, with nothing relating one pixel to its neighbours, has no preference (17.3 dB).",
+  "guide": [
+   "For each run, compare its best quality with the noisy picture's 16.9 dB.",
+   "Which runs gained several dB at some step? Which one gained less than 1?",
+   "Of the runs that gained, is every one a convolutional network?",
+   "In Part 1 the plain network drew slow parts first. Is pixel noise, seen along the picture, slow or fast? What does that say about the step at which the output is cleanest?"
+  ]
+ },
+ "stopping": {
+  "explain": "There is no clean answer in this lab. Hold out some noisy pixels and stop when the error on them stops falling (it falls while the model fits the picture; the noise does not generalise to other pixels). Or stop when the error to the noisy picture reaches the noise level, if that is known. Or fix the number of steps from similar pictures. The stopping point is the known weak spot of the method.",
+  "guide": [
+   "The run measured quality against the clean picture. What can you measure without it?",
+   "The error to the noisy picture keeps falling as the network fits the noise. Is that a useful signal for stopping?",
+   "What if you kept some noisy pixels out of the loss? Would their noise be predictable from the other pixels?",
+   "If you knew the noise level σ, how small should the error to the noisy picture get before the network is fitting the noise itself?"
+  ]
+ },
+ "surface_only": {
+  "explain": "Without the regulariser it learns zero everywhere (error 0.29, gradient 0; its sign is arbitrary, so the share called inside is anything from 0.4 to 1 across seeds): zero is a correct answer to \"be zero on the boundary\". Nothing in boundary points says which side is inside. Weight 0.1 forbids zero (a gradient of length 1 everywhere) and also a distance without a sign: the smooth network would have to round off its V along the boundary, where the gradient passes near 0. It gives a distance with a sign, and here the right sign on seeds 0, 1 and 2 (21.5 to 22.3% called inside, against 21.8%; error 0.034 to 0.046). Weight 1 gets the size right and the sign wrong over part of the plane: about 47 to 50% called inside, a false inside region, on all three seeds. Both signs satisfy the eikonal equation, and so do functions that flip sign along a kink away from the shape; boundary points cannot tell them apart. What picks one is the initialisation and the optimiser, and a stronger demand pushes the network to whichever function of length 1 it reaches first. The published method also starts from a network initialised to the distance function of a sphere (geometric initialisation), which fixes the sign before training; this lab starts from a random network.",
+  "guide": [
+   "Without the regulariser: what is the network's output on the boundary points, and what is it everywhere else (look at the middle panel)?",
+   "Is that a wrong answer to the loss it was given?",
+   "Change the sign of the true distance function: is it still 0 on the boundary, with a gradient of length 1? Could the data tell the two apart?",
+   "Compare the share of points called inside at weight 0.1 and weight 1 with the true share. If the data cannot fix the sign, what in the training could?"
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`∇|p| = p / |p|`, a vector of length 1 pointing away from the centre. At `(3, 4)` with `r = 1`: `d = 5 - 1 = 4`, gradient `(3, 4) / 5 = (0.6, 0.8)`, of length 1.",
+   "Walking `s` straight away from the nearest boundary point increases the distance by exactly `s`; in any other direction it changes by at most `s`, because the distance to the boundary cannot change faster than you move.",
+   "The largest rate of change is 1, and the gradient points in the direction of largest change, so its length is 1. It fails where the nearest boundary point is not unique (the centre of the circle, the middle line between two walls): there the distance has a kink and no gradient."
+  ]
+ },
+ "closing": {
+  "answers": "cbadb"
+ }
+}

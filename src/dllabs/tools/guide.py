@@ -6,6 +6,10 @@
     python -m dllabs.tools.guide differentiable                  open one lab directly (its slides stay in step with the runs/ folder)
                                                         in VS Code's terminal: Ctrl+click the address it prints, and the
                                                         page opens in a tab of the editor, beside the code
+    dllabs --follow ADDRESS                             follow the class: open the lab the instructor is on, turn the pages
+                                                        with them, and answer the class's questions in a panel of the page
+    python -m dllabs.tools.guide build --live           (instructors) lead a lab live: a panel that opens votes and reveals
+                                                        answers, and a public page for the class (see live.py)
     python -m dllabs.tools.guide differentiable --status         the same information as text, for an AI assistant to read
     python -m dllabs.tools.guide differentiable --export J.html  the slides as one file, with no live results
     python -m dllabs.tools.guide differentiable --reset          start the lab again: delete your runs of this lab and your predictions
@@ -70,9 +74,10 @@ import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 from dllabs.tools import agents, course, mathtext
+from dllabs.tools import live as live_mode
 
 PROJECT = Path(__file__).resolve().parents[3]
 HANDOUTS, REFERENCE = PROJECT / "handouts", PROJECT / "handouts" / "reference"
@@ -825,7 +830,7 @@ def outcome_of(metrics: dict, key: str | None) -> str:
     """A run's result in a few words: the number a block names (key=), or its first numbers."""
     value = metric_at(metrics, key) if key else None
     named = (key if key in metrics else key.replace(".", ", ")) if key else ""         # a nested key, "energy_distance.100 steps", reads "energy distance, 100 steps"
-    return f"{named.replace('_', ' ')}: {value:.4g}" if isinstance(value, (int, float)) and not isinstance(value, bool) else summary_of(metrics)
+    return f"{words(named)}: {value:.3g}" if isinstance(value, (int, float)) and not isinstance(value, bool) else summary_of(metrics)
 
 
 def state(stem: str, runs: Path) -> dict:
@@ -1367,7 +1372,12 @@ def summary_of(metrics: dict, count: int = 4) -> str:
     if found is not None:
         return "fails: " + ", ".join(found["failed"]) if found["failed"] else "passes every check"
     numbers = [(k, v) for k, v in flat(metrics).items() if k != "seconds" and isinstance(v, (int, float)) and not isinstance(v, bool)][:count]
-    return ", ".join(f"{k.replace('_', ' ')} {v:.4g}" if isinstance(v, float) else f"{k.replace('_', ' ')} {v}" for k, v in numbers)
+    return ", ".join(f"{words(k)} {v:.3g}" if isinstance(v, float) else f"{words(k)} {v}" for k, v in numbers)
+
+
+def words(key: str) -> str:
+    """A metric's name as the page writes it: "best_psnr" reads "best PSNR", as label() does on the page."""
+    return re.sub(r"\bmse\b", "MSE", re.sub(r"\bdb\b", "dB", re.sub(r"\bpsnr\b", "PSNR", key.replace("_", " "), flags=re.I)))
 
 
 def on_what(config: dict) -> str:
@@ -1564,7 +1574,7 @@ def comparison(module_name: str, experiment: str, runs: Path, key: str | None = 
     changed_somewhere = sorted({k for row in rows for k in row["changed"]})
     for row in rows:                                         # every row names the value of every option that varies, defaults included, as the command writes it
         row["options"] = {flags.get(k, "--" + k.replace("_", "-")): row["settings"].get(k, defaults.get(k)) for k in changed_somewhere
-                          if row["settings"].get(k, defaults.get(k)) is not None}      # an option that is off (None) is not written: "--freeze null" says nothing
+                          if row["settings"].get(k, defaults.get(k)) is not None and not (row["settings"].get(k) is False and defaults.get(k) is False)}      # an option that is off (None, or a flag left out) is not written: "--freeze null", "--surface-only false" say nothing
         row["set"] = [flags.get(k, "--" + k.replace("_", "-")) for k in row["changed"]]
         del row["settings"]
     if key and not all(key in row["metrics"] for row in rows):          # a key into a long series (share_left_by_step.5000): read it from the raw numbers
@@ -1860,7 +1870,7 @@ body{font-size:1.02rem}.module-flash{background:var(--bs-warning-bg-subtle);tran
 .blk p>strong:first-child{font-size:1.08rem}li.step.said{display:block;margin-left:-1.2rem}li.step.said>div:first-child{margin-bottom:.5rem}li.step.said .cell-slot{margin-left:0}
 li.step{list-style:none;display:flex;gap:.7rem;align-items:flex-start;margin:.7rem 0 .7rem -1.2rem}li.step>.badge{min-width:5.6rem;margin-top:.2rem;font-weight:600}
 li.predict{background:var(--bs-primary-bg-subtle);border-radius:.6rem;padding:.7rem .8rem}.tex{white-space:nowrap}code{font-size:.86em}
-.cmd{font-family:var(--bs-font-monospace);font-size:.86rem;overflow:auto;white-space:nowrap}.pair img{width:auto;max-width:100%;max-height:36rem;display:block;border:1px solid var(--bs-border-color);border-radius:.4rem;background:#fff;cursor:zoom-in}div.pair:not(.row) img{max-height:28rem}
+.cmd{font-family:var(--bs-font-monospace);font-size:.86rem;overflow-wrap:anywhere}.pair img{width:auto;max-width:100%;max-height:36rem;display:block;border:1px solid var(--bs-border-color);border-radius:.4rem;background:#fff;cursor:zoom-in}div.pair:not(.row) img{max-height:28rem}
 .pair figcaption{font-size:.78rem}.numbers td,.numbers th{padding:.2rem .6rem}.answer .md>:last-child{margin-bottom:0}.answer .md{line-height:1.6}.answer .turn{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .blk{margin:0 0 1.4rem}.blk-tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bs-secondary-color);margin-bottom:.3rem}
 .blk-grid{border-left:4px solid var(--bs-primary)}.blk-implement{border-left:4px solid var(--bs-success)}.grid-tbl td{vertical-align:top}.grid-tbl .btn{padding:.05rem .4rem;font-size:.78rem}.pick .btn{margin:0 .2rem .2rem 0}
@@ -1903,7 +1913,8 @@ ol.stepper>li{margin-bottom:.4rem}ol.stepper>li.latest{animation:stepin .35s eas
 <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"><div class="toast text-bg-dark" id="toast"><div class="toast-body" id="toastbody"></div></div></div>
 <script src="__ASSETS__/bootstrap.bundle.min.js"></script><script src="__ASSETS__/katex.min.js"></script><script src="__ASSETS__/markdown-it.min.js"></script><script src="__ASSETS__/highlight.min.js"></script><script src="__ASSETS__/chart.umd.js"></script>
 <script>
-const SLIDES = __SLIDES__, THEORY = __THEORY__, GATES = __GATES__, GLOSSARY = __GLOSSARY__, FIGURES = "__FIGURES__", STEM = "__STEM__", LIVE = __LIVE__, ASSETS = "__ASSETS__", TOKEN = "__TOKEN__", BASE = "__BASE__", AHEAD = __AHEAD__, NEXT = __NEXT__, WIDGET_DATA = __WIDGET_DATA__;
+const SLIDES = __SLIDES__, THEORY = __THEORY__, GATES = __GATES__, GLOSSARY = __GLOSSARY__, FIGURES = "__FIGURES__", STEM = "__STEM__", LIVE = __LIVE__, ASSETS = "__ASSETS__", TOKEN = "__TOKEN__", BASE = "__BASE__", AHEAD = __AHEAD__, NEXT = __NEXT__, WIDGET_DATA = __WIDGET_DATA__, PRESENT = __PRESENT__;
+const cmdWords = line => esc(line).split(' ').map(w => `<span class="text-nowrap">${w}</span>`).join(' ');   // a long command wraps between its words, never inside one ("--runs")
 const post = async (url, body) => { const r = await fetch(url, {method: 'POST', headers: {'X-Guide-Token': TOKEN}, body: JSON.stringify(body)}); if (r.status === 403){ stalePage(); throw new Error('this page is out of date'); } return r; };
 function backTo(from){                  /* after a jump to a module: one button back to where the student was */
   document.getElementById('backpill')?.remove(); const s = SLIDES[from], d = document.createElement('button'); d.id = 'backpill'; d.className = 'btn btn-primary shadow position-fixed bottom-0 start-50 translate-middle-x mb-3'; d.style.zIndex = 1500;
@@ -2012,11 +2023,11 @@ function card(c, k){
     if (c.mine && c.other_seed !== null && c.other_seed !== undefined) warn += `<span class="badge text-bg-warning" title="This result is from another run with the same options">this card runs seed ${c.other_seed}: run it to compare like with like</span>`;
     if (c.rows.length){ const d = c.rows.filter(r => r.verdict === 'differs').length; if (d) warn += ` <span class="badge text-bg-warning">${d} number${d > 1 ? 's' : ''} differ from the reference</span>`; } }
   let h = '<div class="card mb-4 shadow-sm">';
-  if (!LIVE || c.long){ h += `<div class="card-header"><div class="d-flex gap-2 align-items-center"><div class="cmd flex-grow-1">${esc(c.line)}</div>${status}<button class="btn btn-sm btn-outline-secondary" data-copy="${esc(c.line)}" title="Copy the command"><i class="bi bi-clipboard"></i></button></div>${warn ? `<div class="mt-2">${warn}</div>` : ''}</div>`;
+  if (!LIVE || c.long){ h += `<div class="card-header"><div class="d-flex gap-2 align-items-center"><div class="cmd flex-grow-1">${cmdWords(c.line)}</div>${status}<button class="btn btn-sm btn-outline-secondary" data-copy="${esc(c.line)}" title="Copy the command"><i class="bi bi-clipboard"></i></button></div>${warn ? `<div class="mt-2">${warn}</div>` : ''}</div>`;
     if (!LIVE) return h + '</div>'; }
   else { const place = at + ':' + c.id, args = place in edits ? edits[place] : c.args, busy = running !== null, mine = running && running.place === place, open = /(^|\s)[A-Za-z](\s|$)/.test(args);
     const what = c.template ? `<div class="input-group input-group-sm runline flex-nowrap flex-grow-1"><span class="input-group-text font-monospace" title="python -m ${esc(c.module)}">${esc(c.module.split('.').pop())}</span><input class="form-control font-monospace" data-args="${place}" data-module="${esc(c.module)}" value="${esc(args)}" spellcheck="false" aria-label="Options of the experiment"></div>`
-      : `<div class="cmd flex-grow-1" title="${esc(c.line)}">${esc(c.line.replace(/^python -m \S*\./, ''))}</div>`;            // a fixed command is shown, not edited: the copy button is there for variations in a terminal
+      : `<div class="cmd flex-grow-1" title="${esc(c.line)}">${cmdWords(c.line.replace(/^python -m \S*\./, ''))}</div>`;            // a fixed command is shown, not edited: the copy button is there for variations in a terminal
     const go = mine ? `<button class="btn btn-sm btn-danger" data-stop="${running.job}"><i class="bi bi-stop-fill"></i> Stop</button>` : (queued.some(q => q.place === place) ? `<button class="btn btn-sm btn-outline-secondary" data-unqueue="${place}" title="Take it out of the queue"><i class="bi bi-hourglass-split"></i> Queued</button>`
       : `<button class="btn btn-sm btn-success text-nowrap" data-run="${place}" ${c.template ? '' : `data-rmodule="${esc(c.module)}" data-rargs="${esc(c.args)}"`} ${open ? 'disabled' : ''} title="${open ? 'Choose a value first' : (busy ? 'Another run is going: this one starts when it ends' : 'Run it here')}"><i class="bi bi-play-fill"></i> ${busy ? 'Queue' : 'Run'}${c.expected_seconds ? ` <span class="opacity-75">&middot; about ${Math.max(1, Math.round(c.expected_seconds))} s</span>` : ''}</button>`);
     const copy = c.template ? `<button class="btn btn-sm btn-outline-secondary" data-copy-args="${place}" title="Copy the command, to run it in a terminal"><i class="bi bi-clipboard"></i></button>` : `<button class="btn btn-sm btn-outline-secondary" data-copy="${esc(c.line)}" title="Copy the command, to run it in a terminal"><i class="bi bi-clipboard"></i></button>`;
@@ -2665,10 +2676,11 @@ function nextLine(){             // the end of a lab: what comes next in its ses
     : `Last lab of this session.${LIVE ? ' <a class="btn btn-sm btn-outline-secondary ms-2" href="/">All labs <i class="bi bi-grid-3x3-gap"></i></a>' : ''}`;
   return `<section class="blk blk-next"><div class="blk-tag">${esc(NEXT.date)} &middot; ${esc(NEXT.theme)}</div><p class="d-flex flex-wrap align-items-center gap-1 mb-0">${body}</p></section>`; }
 function compare(g, k){
-  let h = `<div class="card mb-4"><div class="card-header"><i class="bi bi-bar-chart-line"></i> Your runs of <code>${esc(g.name)}</code>, side by side</div><div class="card-body"><div class="row g-3"><div class="${g.chart ? 'col-md-7' : 'col-12'}"><div class="table-responsive"><table class="table table-sm numbers mb-0"><thead><tr><th>options</th><th>seed</th>${g.metrics.map(m => `<th class="text-end">${metricName(m)}</th>`).join('')}</tr></thead><tbody>`;
+  const beside = g.chart && g.metrics.length <= 3;      // with more columns the table needs the full width, and the chart goes below it
+  let h = `<div class="card mb-4"><div class="card-header"><i class="bi bi-bar-chart-line"></i> Your runs of <code>${esc(g.name)}</code>, side by side</div><div class="card-body"><div class="row g-3"><div class="${beside ? 'col-md-7' : 'col-12'}"><div class="table-responsive"><table class="table table-sm numbers mb-0"><thead><tr><th>options</th><th>seed</th>${g.metrics.map(m => `<th class="text-end">${metricName(m)}</th>`).join('')}</tr></thead><tbody>`;
   h += g.rows.map(r => `<tr><td>${Object.keys(r.options || {}).length ? Object.entries(r.options).map(e => `<span class="badge ${(r.set || []).includes(e[0]) ? 'text-bg-light border' : 'text-body-secondary border border-light-subtle'} me-1" title="${(r.set || []).includes(e[0]) ? 'you set it' : 'the default'}">${esc(e[0])} ${fmt(e[1])}</span>`).join('') : '<span class="text-body-secondary">defaults</span>'}</td><td>${fmt(r.seed)}</td>${g.metrics.map(m => `<td class="text-end">${m in r.metrics ? fmt(r.metrics[m]) : '<span class="text-body-secondary" title="this run does not have this number">&ndash;</span>'}</td>`).join('')}</tr>`).join('');
   h += '</tbody></table></div></div>';
-  if (g.chart) h += `<div class="col-md-5"><div class="chart-box"><canvas data-compare="${k}"></canvas></div></div>`;
+  if (g.chart) h += `<div class="${beside ? 'col-md-5' : 'col-md-7'}"><div class="chart-box"><canvas data-compare="${k}"></canvas></div></div>`;
   else h += '';
   return h + `</div>${g.chart ? '' : '<p class="small text-body-secondary mt-2 mb-0">Give one option three or more different values and a chart of the result against it appears here.</p>'}</div></div>`; }
 function plots(cards){ while (charts.length) charts.pop().destroy();
@@ -2714,7 +2726,7 @@ function steppers(root){ root.querySelectorAll('ol.stepper').forEach((ol, n) => 
     bar.addEventListener('click', e => { if (e.target.closest('[data-stepnext]')) k++; else if (e.target.closest('[data-stepall]')) k = items.length; else return; localStorage.setItem(key, k); draw(true); });
     ol.after(bar); draw(false); }); }
 function show(){
-  const s = SLIDES[at]; history.replaceState(null, '', '#' + at); if (LIVE && visited !== at){ visited = at; post(BASE + '/api/visit', {slide: at}); } $('brand').textContent = SLIDES[0].title; $('title').textContent = partName(s); document.title = s.page ? s.page + ' · ' + partName(s) : s.title; pagesteps();
+  const s = SLIDES[at]; history.replaceState(null, '', '#' + at); if (LIVE && visited !== at){ visited = at; post(BASE + '/api/visit', {slide: at}).catch(() => { visited = null; }); } $('brand').textContent = SLIDES[0].title; $('title').textContent = partName(s); document.title = s.page ? s.page + ' · ' + partName(s) : s.title; pagesteps();
   $('prev').disabled = at === 0; $('next').disabled = at === SLIDES.length - 1; $('bar').style.width = (100 * (at + 1) / SLIDES.length) + '%'; menu();
   if ($('text').dataset.at !== String(at)){ $('text').innerHTML = s.html + (at === SLIDES.length - 1 ? nextLine() : nextPage()); $('text').dataset.at = at; typeset($('text')); steppers($('text')); drawn = '';
     for (const b of s.blocks) if (b.kind === 'explore' && WIDGETS[b.widget]){ const el = $('text').querySelector(`[data-ui="${b.id}"]`); el.dataset.widget = '1'; WIDGETS[b.widget](el); } }
@@ -2904,6 +2916,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-theo
   else if (note){ e.preventDefault(); if (note[1] === 'glossary' && GLOSSARY !== null) glossary(note[2] || ''); else if (note[1] === STEM && THEORY !== null) theory(note[2] || ''); else toast(`That is in the theory note of another lab: handouts/theory/${note[1]}.md`); } });
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
 document.addEventListener('keydown', e => { if (['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return; if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); });
+__LIVEJS__
 assistants(); show(); refresh(); if (LIVE) setInterval(() => { if (!['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName)) refresh(); }, 3000);
 </script></body></html>"""
 
@@ -2911,7 +2924,7 @@ assistants(); show(); refresh(); if (LIVE) setInterval(() => { if (!['TEXTAREA',
 ASSETS = Path(__file__).resolve().parent / "guide_assets"      # Bootstrap, KaTeX, markdown-it, highlight.js, Chart.js: shipped, so the slides work offline
 
 
-def page(stem: str, live: bool, assets: str = "/assets", token: str = "", base: str = "", figures: str = "/theory/figures") -> str:
+def page(stem: str, live: bool, assets: str = "/assets", token: str = "", base: str = "", figures: str = "/theory/figures", present: bool = False) -> str:
     slides = slides_of(stem)
     public = [{"title": s["title"], "page": s.get("page"), "pages": s.get("pages", 1), "page_no": s.get("page_no", 1), "html": s["html"].replace(FIGURE_URL, figures), "when": s.get("when"), "predictions": [{"id": q["id"], "question": q["question"], "html": inline(q["question"]), "form": q.get("form")} for q in s["predictions"]],
                "commands": [{"id": c["id"], "line": c["line"]} for c in s["commands"]],
@@ -2924,7 +2937,8 @@ def page(stem: str, live: bool, assets: str = "/assets", token: str = "", base: 
     data = lambda value: json.dumps(value).replace("</", "<\\/")
     fill = {"TITLE": html.escape(slides[0]["title"]), "SLIDES": data(public), "LIVE": "true" if live else "false", "ASSETS": assets, "TOKEN": token, "BASE": base,
             "THEORY": data(theory_text(stem)), "GATES": data(gates), "GLOSSARY": data(glossary_text()), "FIGURES": figures, "STEM": stem,
-            "AHEAD": "true" if course.is_follow_on(stem) else "false", "NEXT": data(next_of(stem)), "WIDGET_DATA": data(widget_data(stem))}
+            "AHEAD": "true" if course.is_follow_on(stem) else "false", "NEXT": data(next_of(stem)), "WIDGET_DATA": data(widget_data(stem)),
+            "PRESENT": "true" if present else "false", "LIVEJS": live_mode.PAGE_JS if live else ""}
     return re.sub(r"__(" + "|".join(fill) + r")__", lambda m: fill[m.group(1)], PAGE)      # in one pass, so that a note's text is never filled in again
 
 
@@ -3004,6 +3018,7 @@ def assistant_settings(runs: Path, models: bool = False) -> dict:
 
 
 LAB_PATH = re.compile(r"^/lab/([a-z_]+)(/.*)?$")
+LIVE_SESSION = None                                   # with --live: the session the instructor leads (live.Live)
 
 
 def guide_token(runs: Path) -> str:
@@ -3068,6 +3083,8 @@ def make_server(runs: Path, port: int) -> ThreadingHTTPServer:
                     self.send(HOME.replace("__TOKEN__", token).replace("__FIRST__", first), "text/html; charset=utf-8")
                 elif path == "/api/course":
                     self.send(json.dumps(overview(runs)), "application/json")
+                elif path == "/api/live" and LIVE_SESSION is not None:          # the instructor's panel: the whole session, answers included
+                    self.send(json.dumps(LIVE_SESSION.presenter()), "application/json")
                 elif path == "/settings":
                     back = query.get("back", ["/"])[0]
                     back = back if re.fullmatch(r"/(lab/[a-z_]+/)?", back) else "/"          # only back to a page of this server
@@ -3110,7 +3127,7 @@ def make_server(runs: Path, port: int) -> ThreadingHTTPServer:
                 self.send_header("Content-Length", "0")
                 self.end_headers()
             elif path == "/":
-                self.send(page(stem, live=True, token=token, base=f"/lab/{stem}"), "text/html; charset=utf-8")
+                self.send(page(stem, live=True, token=token, base=f"/lab/{stem}", present=LIVE_SESSION is not None), "text/html; charset=utf-8")
             elif path == "/api/run":
                 self.send(json.dumps(run_progress(query.get("job", [""])[0])), "application/json")
             elif path == "/api/state":
@@ -3148,6 +3165,9 @@ def make_server(runs: Path, port: int) -> ThreadingHTTPServer:
             stem, path = self.where()
             data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             if stem is None:
+                if path == "/api/live" and LIVE_SESSION is not None:
+                    result = LIVE_SESSION.control(data)
+                    return self.send(json.dumps(result), "application/json", code=400 if "error" in result else 200)
                 if path == "/api/settings":
                     problem = agents.save_settings(runs, data)
                     return self.send(json.dumps({"error": problem} if problem else assistant_settings(runs)), "application/json", code=400 if problem else 200)
@@ -3209,13 +3229,28 @@ def free_server(runs: Path, port: int, tries: int = 20) -> ThreadingHTTPServer:
     raise SystemExit(f"no free port between {port} and {port + tries - 1}; choose another with --port")
 
 
-def serve(stem: str | None, runs: Path, port: int, browser: bool) -> None:
+def serve(stem: str | None, runs: Path, port: int, browser: bool, live: dict | None = None, follow: str | None = None) -> None:
+    global LIVE_SESSION
     server = free_server(runs, port)
     port = server.server_address[1]
     threading.Thread(target=overview, args=(runs,), daemon=True).start()          # load the experiments now, so that the first page does not wait for them
+    if follow:                                                    # a student's laptop: open the lab the class is on, and follow it
+        follow = follow if re.match(r"https?://", follow) else ("http://" if re.match(r"(\d+\.){3}\d+|localhost", follow) else "https://") + follow      # an address on the room's network has no https
+        stem = live_mode.lab_of(follow) or stem
+        if stem not in PACKAGES:
+            stem = None
+            print("the class page did not say which lab it is on (or that lab is not in your copy: git pull first)", flush=True)
     address = f"http://127.0.0.1:{port}/" + (f"lab/{stem}/" if stem else "")
+    if follow and stem:
+        address += "?follow=" + quote(follow.rstrip("/"), safe="")
     print(f"{'guide for ' + stem if stem else 'all the labs'}: {address}   (reading results from {runs}/; stop with Ctrl+C)", flush=True)
-    restart_when_code_changes()
+    if live is not None:                                          # the instructor's guide: a page for the class beside it; no restart, which would change the class's address
+        if not stem:
+            raise SystemExit("name the lab to lead, for example: python -m dllabs.tools.guide build --live")
+        LIVE_SESSION = live_mode.start(runs, live["port"], live["tunnel"], sys.modules[__name__])
+        LIVE_SESSION.control({"action": "slide", "stem": stem, "slide": LIVE_SESSION.data["slide"] if LIVE_SESSION.data["stem"] == stem else 0})
+    else:
+        restart_when_code_changes()
     if os.environ.get("DLLABS_GUIDE_RESTARTED"):
         pass                                                      # restarted by itself: the page that is already open reloads
     elif os.environ.get("TERM_PROGRAM") == "vscode":            # in the editor's own terminal: let the student open it beside the code
@@ -3380,6 +3415,10 @@ def parse_args(argv=None):
     p.add_argument("--work", default=None, metavar="FILE", help="write everything you entered in this lab to one Markdown file, to hand in")
     p.add_argument("--reset", action="store_true", help="delete your runs of this lab and your predictions, after asking")
     p.add_argument("--yes", action="store_true", help="with --reset: do not ask")
+    p.add_argument("--follow", default=None, metavar="ADDRESS", help="follow the class: open the lab the instructor is on and turn the pages with them (the address shown in class)")
+    p.add_argument("--live", action="store_true", help="(instructors) lead the lab live: a public page where the class follows and answers")
+    p.add_argument("--live-port", type=int, default=8770, help="(instructors) the port of the class page")
+    p.add_argument("--tunnel", default="auto", choices=("auto", "tailscale", "cloudflared", "ssh", "none"), help="(instructors) how the class page gets a public address: Tailscale Funnel, cloudflared, or localhost.run over ssh (auto: the first that gives an address), or none (the local network only)")
     return p.parse_args(argv)
 
 
@@ -3418,7 +3457,7 @@ def main(argv=None) -> None:
         out.write_text(page(args.lab, live=False, assets=folder.name, figures=folder.name + "/figures"))
         print(f"written to {out} (keep the folder {folder.name}/ next to it)")
     else:
-        serve(args.lab, runs, args.port, not args.no_browser)
+        serve(args.lab, runs, args.port, not args.no_browser, live={"port": args.live_port, "tunnel": args.tunnel} if args.live else None, follow=args.follow)
 
 
 

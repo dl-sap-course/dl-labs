@@ -1,0 +1,85 @@
+{
+ "warmup": {
+  "answers": [
+   100480,
+   160
+  ],
+  "tolerance": [
+   0.5,
+   0.5
+  ],
+  "explain": "Dense: `784 * 128 + 128` = 100,480: a weight for every pixel and unit, and a bias per unit. Convolution: `16 * (3 * 3 + 1)` = 160: nine weights and a bias per filter, whatever the size of the image. It assumes that nearby pixels belong together (each output looks at a 3 × 3 patch) and that the same pattern can appear anywhere (the same filter is used at every position).",
+  "guide": [
+   "A 28 × 28 image is a list of how many numbers?",
+   "Each of the 128 units has one weight per input number, plus one bias.",
+   "A filter of 3 × 3 has nine weights and one bias. Does the number depend on where it is applied, or on the size of the image?"
+  ]
+ },
+ "warmup_slide": {
+  "explain": "Sliding `[1, -1]` over `[0, 1, 1, 0, 0, 0]` gives `[-1, 0, 1, 0, 0]`; the shifted input `[0, 0, 1, 1, 0, 0]` gives `[0, -1, 0, 1, 0]`: the same values, one place to the right (equivariance). The maximum is 1 both times: it did not move at all (invariance).",
+  "guide": [
+   "At position 0 the filter covers the first two numbers, 0 and 1: `1 * 0 + (-1) * 1`.",
+   "Move one place at a time; with six numbers and a filter of two, there are five positions.",
+   "Compare the two lists of five: is the second a shifted copy of the first? Then compare their largest values."
+  ]
+ },
+ "theorem": {
+  "explain": "The difficulty is in reaching the solution, not in the solution. 1. Yes: from the hand-written weights with 1% noise, training returns to an error of about 1e-5 (1.2e-5 to 1.8e-5 on seeds 0 to 2), although the error before training was 0.03 to 0.74, about the constant's 0.084 or larger: a small change of every weight moves the bends, and the wave's teeth are narrow. The hand-written solution is a minimum that training can stay at and fall back into from close by. 2. So the solution itself is fine; the problem is reaching it. From a random start 16 units end at 0.079 to 0.084, no better than always predicting the average, and from 10% noise (Extra) training does not return reliably (0.002 to 0.034). 3. Width helps without reaching it: 64 units end at 0.054 to 0.063, still near the constant, 512 units at 0.010 to 0.016, part of the way; four layers of 32 units at 0.030 to 0.040. What the runs add to the lectures: here the failure is one of optimisation, from a random start, and many more units than needed are a partial cure. The runs do not say why width helps.",
+  "guide": [
+   "Look at the row \"1% noise\": what was its error before training, and after?",
+   "An error near zero after training means the weights went back to a network that draws the wave. Was the start already that close?",
+   "If training can find the solution from close by, what is missing from a random start?",
+   "Compare the errors after training of 16, 64 and 512 units with the constant's 0.084 and with the hand-written network's error."
+  ]
+ },
+ "gap": {
+  "explain": "The convolutional network scores 93 to 94% with 1,000 images. The dense network is still below that with 3,000 (92.0 to 92.5%) and above it with 10,000 (95.0 to 95.6%): it needs between three and ten times the data. The ratio measures what the convolution's assumption is worth, counted in training images: its sample efficiency. The curves do not cross: the gap is 4 to 5 points up to 3,000 images and 2 to 3 at 10,000.",
+  "guide": [
+   "Read the convolutional network's accuracy at 1,000 images.",
+   "Find the two numbers of images between which the dense network's curve passes that accuracy.",
+   "Divide each by 1,000. What does the convolution save, and in what unit?"
+  ]
+ },
+ "shuffle": {
+  "explain": "Dense 89.2% to 89.1%: it never used the arrangement of the pixels. A fixed shuffle only renames its inputs: moving its first-layer weights in the same way gives the same network, so training on shuffled pixels is the same experiment as on the original ones, and the 0.1 point is the random start. Convolutional 93.3% to 84.5%: its 3 × 3 filters now look at nine pixels that are no longer neighbours, so its assumption that neighbouring pixels belong together is false, and it pays. It still learns something (84.5%, not chance): a convolution can still use the pixels, only not their arrangement.",
+  "guide": [
+   "Which of the two models has a weight tied to each pixel, and which shares weights between positions?",
+   "For `dense`: if you moved its weights with the same permutation as the pixels, would it compute the same thing?",
+   "For `conv`: what do nine neighbouring pixels contain after the shuffle, and what was a 3 × 3 filter good for?"
+  ]
+ },
+ "which_layer": {
+  "explain": "The last layer, `nn.Linear`, from the 32 × 7 × 7 = 1,568 numbers of the maps to 10: one weight per position of each of the 32 maps of 7 × 7 cells, the role of YOLO's fully connected layers. 1. 4 pixels: each `MaxPool2d(2)` moves its output by one cell for a shift of 2, so after both, the 7 × 7 maps move by one cell for a shift of 4 (Exercise 8 (b) of the lecture 4 notes). Other shifts change the maps, not only move them: this is called aliasing. 2. No: even moved exactly by one cell, the maps meet different weights of the last layer (derivation, step 3), so the answer changes. 3. Removing the poolings alone: no, the last layer would still read fixed positions, now 28 × 28 of them. Replacing only the last layer by a maximum over positions: the answer no longer depends on where a feature is, except for the aliasing of the two poolings at shifts that are not multiples of 4; that is the `conv-global-pool` row. Exact invariance needs both changes, and circular padding (the last row).",
+  "guide": [
+   "In the figure, the last layer of `conv` reads 32 maps of 7 × 7 and has a weight for every class, map and cell. What happens to that layer's answer if a map moves by one cell?",
+   "A digit of 28 × 28 becomes maps of 14 × 14 after one pooling and 7 × 7 after two. How many pixels is one cell of a 7 × 7 map?",
+   "Step 3: without the poolings, what does the last layer still read? With a maximum over positions instead, what does the answer still depend on?"
+  ]
+ },
+ "exact": {
+  "explain": "Exercise 8 (c) needs convolutions with stride 1 (no down-sampling), a global maximum at the end, and circular boundaries. `conv-no-downsampling-wrap` has all three: 92.7% at every shift. `conv` reads fixed positions with its last layer instead of taking a maximum (37.2% at up to 5); `conv-global-pool` keeps the maximum but down-samples, which breaks stride 1: the cost is aliasing (80.1%); `conv-no-downsampling` keeps both but pads with zeros (70.5%). Real photographs do not wrap, so this is invariance to a symmetry of the torus, not of a camera.",
+  "guide": [
+   "List the conditions of Exercise 8 (c): what kind of layers, what at the end, what at the borders.",
+   "For each row of the remedies, which of the conditions is missing?",
+   "Compare each row's accuracy at shifts of up to 5 with the last row's."
+  ]
+ },
+ "remedies_data": {
+  "explain": "Augmentation has to see every shift it is to cover, so larger shifts need more examples, and outside what it saw it falls (63% at up to 8 pixels, against 88% at up to 5). The built-in maximum needs no extra data and still holds 69% at up to 8. The fall is not just ink lost over the edge: trained and tested with circular shifts, which lose no ink, augmentation falls the same way, 88.9% to 62.9%.",
+  "guide": [
+   "Augmentation shows the model moved digits. Which moves did it see during training?",
+   "A maximum over positions gives the same value wherever a feature is. Does it need to have seen a move to ignore it?",
+   "Look at the column \"up to 8\" of each run: a shift larger than any trained on."
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`out'_i = Σ_k w_k x'_(i+k) = Σ_k w_k x_(i+k-1) = out_(i-1)`.",
+   "The output is the same list shifted by one place, apart from what enters and leaves at the ends: equivariance. The same values appear, so their maximum is unchanged: invariance.",
+   "A layer with one weight per position multiplies the value at position `i` by its own weight `u_i`; after a shift the value that was at `i` meets `u_(i+1)` instead, so the answer changes."
+  ]
+ },
+ "closing": {
+  "answers": "adbca"
+ }
+}

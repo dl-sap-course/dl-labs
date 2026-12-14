@@ -5,6 +5,7 @@ Lab experiments for the Deep Learning course (ACSAI, Sapienza University of Rome
 The labs are released one session at a time. **Released so far:**
 
 - **Session 1, Fri 11 Dec: What training does.** *The optimiser chooses the solution*; *Gradients beyond training*; *Differentiate the program*.
+- **Session 2, Mon 14 Dec: Building models and what they assume.** *Build it, and prove it works*; *Inductive bias*; *Inductive bias with a single example*; *Structure beyond grids*.
 
 ## Set it up, once
 
@@ -31,6 +32,16 @@ dllabs
 ```
 
 opens the list of the labs in your browser (if the command is not found, `python -m dllabs.tools.guide`). Click a lab: it opens as a sequence of pages, with a cell that runs each experiment and a place for your predictions and answers. Every experiment also runs from a terminal, and explains its options with `--help`. Before your first lab, the *Settings* page lets you choose whether an AI assistant may answer questions on the pages.
+
+## Follow the class
+
+When the instructor leads a lab live, the address of the class page is on the projector. On a phone, open it and answer there. On a laptop with the labs, your own guide can follow the class: it opens the lab the instructor is on, turns its pages with theirs, and shows the class's questions in a panel, while you can still run experiments and write code:
+
+```bash
+dllabs --follow <the address on the projector>
+```
+
+If you leave the class's page to look at something else, *Back to the class* brings you back.
 
 ## Get the next session's labs
 

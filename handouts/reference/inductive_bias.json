@@ -1,0 +1,620 @@
+{
+ "994dbefc83": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 16,
+   "deep": false,
+   "start_near": null,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 0.23032,
+   "error_after": 0.079099,
+   "seconds": 16.8
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "37615c0201": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn --units 64",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 64,
+   "deep": false,
+   "start_near": null,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 0.26483,
+   "error_after": 0.056629,
+   "seconds": 14.7
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "12981d5775": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn --units 512",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 512,
+   "deep": false,
+   "start_near": null,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 0.52709,
+   "error_after": 0.010258,
+   "seconds": 24.8
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "d84797ff5a": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn --start-near 0.01",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 16,
+   "deep": false,
+   "start_near": 0.01,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 0.06409,
+   "error_after": 1.2e-05,
+   "seconds": 13.2
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "5e3e6d9a88@100,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 100 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 100,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.7175,
+   "parameters": 101770,
+   "seconds": 3.0
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "5e3e6d9a88",
+  "values": {
+   "--n-train": "100",
+   "--seed": "0"
+  },
+  "folder": "5e3e6d9a88_100_0",
+  "seed": 0
+ },
+ "5e3e6d9a88@300,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 300 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 300,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.854,
+   "parameters": 101770,
+   "seconds": 2.6
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "5e3e6d9a88",
+  "values": {
+   "--n-train": "300",
+   "--seed": "0"
+  },
+  "folder": "5e3e6d9a88_300_0",
+  "seed": 0
+ },
+ "5e3e6d9a88@1000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 1000 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.892,
+   "parameters": 101770,
+   "seconds": 2.2
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "5e3e6d9a88",
+  "values": {
+   "--n-train": "1000",
+   "--seed": "0"
+  },
+  "folder": "5e3e6d9a88_1000_0",
+  "seed": 0
+ },
+ "759e559531@100,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 100 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 100,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.7715,
+   "parameters": 20490,
+   "seconds": 12.2
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "759e559531",
+  "values": {
+   "--n-train": "100",
+   "--seed": "0"
+  },
+  "folder": "759e559531_100_0",
+  "seed": 0
+ },
+ "759e559531@300,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 300 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 300,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.9,
+   "parameters": 20490,
+   "seconds": 16.7
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "759e559531",
+  "values": {
+   "--n-train": "300",
+   "--seed": "0"
+  },
+  "folder": "759e559531_300_0",
+  "seed": 0
+ },
+ "759e559531@1000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 1000 --seed 0",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.9335,
+   "parameters": 20490,
+   "seconds": 12.8
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "759e559531",
+  "values": {
+   "--n-train": "1000",
+   "--seed": "0"
+  },
+  "folder": "759e559531_1000_0",
+  "seed": 0
+ },
+ "888933abb9@3000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 3000 --seed 0 --train-steps 3000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 3000,
+   "shuffle_pixels": false,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "test_accuracy": 0.925,
+   "parameters": 101770,
+   "seconds": 15.3
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "888933abb9",
+  "values": {
+   "--n-train": "3000",
+   "--seed": "0"
+  },
+  "folder": "888933abb9_3000_0",
+  "seed": 0
+ },
+ "888933abb9@10000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 10000 --seed 0 --train-steps 3000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 10000,
+   "shuffle_pixels": false,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "test_accuracy": 0.953,
+   "parameters": 101770,
+   "seconds": 21.9
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "888933abb9",
+  "values": {
+   "--n-train": "10000",
+   "--seed": "0"
+  },
+  "folder": "888933abb9_10000_0",
+  "seed": 0
+ },
+ "aaf0a34390@3000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 3000 --seed 0 --train-steps 3000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 3000,
+   "shuffle_pixels": false,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "test_accuracy": 0.9645,
+   "parameters": 20490,
+   "seconds": 114.2
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "aaf0a34390",
+  "values": {
+   "--n-train": "3000",
+   "--seed": "0"
+  },
+  "folder": "aaf0a34390_3000_0",
+  "seed": 0
+ },
+ "aaf0a34390@10000,0": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 10000 --seed 0 --train-steps 3000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 10000,
+   "shuffle_pixels": false,
+   "train_steps": 3000
+  },
+  "metrics": {
+   "test_accuracy": 0.9735,
+   "parameters": 20490,
+   "seconds": 102.5
+  },
+  "files": [
+   "examples.png"
+  ],
+  "template": "aaf0a34390",
+  "values": {
+   "--n-train": "10000",
+   "--seed": "0"
+  },
+  "folder": "aaf0a34390_10000_0",
+  "seed": 0
+ },
+ "d9bc91576f": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 1000 --shuffle-pixels",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": true,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.891,
+   "parameters": 101770,
+   "seconds": 1.4
+  },
+  "files": [
+   "examples.png"
+  ]
+ },
+ "cabd6f4d50": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 1000 --shuffle-pixels",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": true,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.845,
+   "parameters": 20490,
+   "seconds": 9.2
+  },
+  "files": [
+   "examples.png"
+  ]
+ },
+ "49a2a08b20": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model dense --n-train 1000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "dense",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.892,
+   "parameters": 101770,
+   "seconds": 1.2
+  },
+  "files": [
+   "examples.png"
+  ]
+ },
+ "f40f6051dd": {
+  "line": "python -m dllabs.labs.inductive_bias.learning_curve --model conv --n-train 1000",
+  "experiment": "learning_curve",
+  "settings": {
+   "model": "conv",
+   "hidden": 128,
+   "n_train": 1000,
+   "shuffle_pixels": false,
+   "train_steps": 300
+  },
+  "metrics": {
+   "test_accuracy": 0.9335,
+   "parameters": 20490,
+   "seconds": 9.0
+  },
+  "files": [
+   "examples.png"
+  ]
+ },
+ "b3eff17b1e": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model conv",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "conv",
+   "augment_shift": 0,
+   "wrap": false,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.9575,
+   "shifted by up to 2": 0.779,
+   "shifted by up to 5": 0.3725,
+   "shifted by up to 8": 0.209,
+   "seconds": 16.6
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "deeba84a16": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model dense",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "dense",
+   "augment_shift": 0,
+   "wrap": false,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.923,
+   "shifted by up to 2": 0.6215,
+   "shifted by up to 5": 0.231,
+   "shifted by up to 8": 0.112,
+   "seconds": 3.1
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "a526e7d6bb": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model conv --augment-shift 5",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "conv",
+   "augment_shift": 5,
+   "wrap": false,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.936,
+   "shifted by up to 2": 0.9335,
+   "shifted by up to 5": 0.884,
+   "shifted by up to 8": 0.634,
+   "seconds": 16.9
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "c08a05ecfe": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model conv-global-pool",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "conv-global-pool",
+   "augment_shift": 0,
+   "wrap": false,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.9505,
+   "shifted by up to 2": 0.9035,
+   "shifted by up to 5": 0.801,
+   "shifted by up to 8": 0.6895,
+   "seconds": 44.0
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "7be3b27fd4": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model conv-no-downsampling --wrap",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "conv-no-downsampling",
+   "augment_shift": 0,
+   "wrap": true,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.931,
+   "shifted by up to 2": 0.8575,
+   "shifted by up to 5": 0.7055,
+   "shifted by up to 8": 0.577,
+   "seconds": 204.8
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "045905be0c": {
+  "line": "python -m dllabs.labs.inductive_bias.shifted_test --model conv-no-downsampling-wrap --wrap",
+  "experiment": "shifted_test",
+  "settings": {
+   "model": "conv-no-downsampling-wrap",
+   "augment_shift": 0,
+   "wrap": true,
+   "shifts": [
+    2,
+    5,
+    8
+   ],
+   "n_train": 5000,
+   "train_steps": 600
+  },
+  "metrics": {
+   "centred": 0.9265,
+   "shifted by up to 2": 0.9265,
+   "shifted by up to 5": 0.9265,
+   "shifted by up to 8": 0.9265,
+   "seconds": 141.8
+  },
+  "files": [
+   "shifted.png"
+  ]
+ },
+ "d1215f49b2": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn --deep",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 16,
+   "deep": true,
+   "start_near": null,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 0.20129,
+   "error_after": 0.040052,
+   "seconds": 16.3
+  },
+  "files": [
+   "fit.png"
+  ]
+ },
+ "584e681944": {
+  "line": "python -m dllabs.labs.inductive_bias.represent_vs_learn --start-near 0.1",
+  "experiment": "represent_vs_learn",
+  "settings": {
+   "units": 16,
+   "deep": false,
+   "start_near": 0.1,
+   "train_steps": 6000,
+   "lr": 0.003
+  },
+  "metrics": {
+   "hand_written_error": 1.5e-13,
+   "constant_error": 0.0837,
+   "error_before": 5.47586,
+   "error_after": 0.034135,
+   "seconds": 7.2
+  },
+  "files": [
+   "fit.png"
+  ]
+ }
+}

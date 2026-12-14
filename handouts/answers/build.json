@@ -1,0 +1,120 @@
+{
+ "start_numbers": {
+  "answers": [
+   2.3,
+   32
+  ],
+  "tolerance": [
+   0.02,
+   0
+  ],
+  "explain": "`ln 10` = 2.30: the `log C` of Lecture 5.1 for C = 10 (Exercise 1 (b) of the Lecture 5 notes gives the same number). All 32: a network that cannot memorise 32 examples has a bug in the model, the loss or the training loop. Too little data cannot be the reason. A correct script can still fall short: strong regularisation (the check runs without it), too few updates for its learning rate, or batches of 64 that drop the incomplete one and so never train on the 32. The checker's limit is 97%, so 31 of 32 fails.",
+  "guide": [
+   "With every class at probability 1/10, the probability of the right class is 1/10 whatever the label.",
+   "The cross-entropy loss is minus the log of that probability: `-log(1/10) = log 10`.",
+   "For the second number: the network has far more weights than 32 examples. Is there any reason it cannot fit all of them?"
+  ]
+ },
+ "expect": {
+  "explain": "1. Shape `(5, 10)`: one row of ten logits per image. 2. No whole layer: an untrained model is far from a minimum of the loss, so a weight matrix or bias whose gradient is zero everywhere is cut off from the loss and is not being trained, and that is what the checker looks for. Single weights can: a pixel that is 0 in every image of the batch, or a ReLU unit that fired on none of them, passes nothing back (in the instructor's reference script 44 to 46% of the first-layer weights get exactly zero on the checker's batch). A trained model is different: at a minimum of the batch loss every gradient is zero, which is why the check uses a new model. 3. About equal: a loss is an average per example, so ten times the examples should not make it ten times larger (the checker allows half to twice). 4. Identical results with the same seed; a different result with another seed, unless training makes no random choice and uses every example in every update (full-batch training), which the checker accepts. 5. The checker asks for 85% after 600 updates on 2,000 images; a linear classifier on the same pixels reaches 89%, so a network should do better.",
+  "guide": [
+   "Shapes: the model returns ten logits for each image it is given.",
+   "Gradient: think of one input pixel that is 0 (black) in all 64 images of a batch. What is the gradient of the weights that multiply it?",
+   "Batch size: is the loss a sum or an average over the examples? What does PyTorch's `cross_entropy` return by default?",
+   "Seed: what would it mean for an experiment if two runs with the same seed differed?",
+   "Accuracy: what would the simplest model you know, a linear classifier on the pixels, reach?"
+  ]
+ },
+ "own_checks": {
+  "explain": "There is no right answer; the point is to notice which checks are habits of experienced practitioners. Most people check that the code runs and that the accuracy looks reasonable (checks 1 and 7). Fewer check the loss at the start (2), the memorisation of a small batch (5) and the seed (6), although those catch mistakes that a reasonable accuracy hides. Checks 3 and 4 are rarely written by hand.",
+  "guide": [
+   "Go through the seven and mark the ones you have actually done on code of your own.",
+   "For each one you would not have done, ask: what kind of mistake does it exist for?"
+  ]
+ },
+ "proof": {
+  "explain": "No. Seven passes say that the code has none of the faults these seven checks look for, on this draw of the data. A test can show that a fault is present, never that none is (Dijkstra). Part 3 shows mistakes that pass all seven, and a correct script can also fail one (plain SGD at 0.01 fails \"learns digits\"). So passing and being correct differ in both directions.",
+  "guide": [
+   "What does each check measure: a property of the code, or one number on one draw?",
+   "Could a mistake change something that none of the seven looks at?",
+   "Could a correct script fail one of them? Think of the copy with plain SGD."
+  ]
+ },
+ "last_row": {
+  "explain": "Not a mistake. `log_softmax` subtracts from each row the log of the sum of its exponentials; afterwards that sum is 1 and its log 0, so a second `log_softmax` (inside `cross_entropy`) subtracts nothing. The loss, the gradients and the trained weights are the same as for the correct file, up to rounding (on the reference script the loss on the 32 memorised examples is 0.002 both ways, the same to four decimals). The checker's accuracy may differ by a point because the extra operation rounds differently and 600 updates amplify it, but no number changes in a way that matters. Compare it with the doubled softmax, which is a mistake: its loss cannot fall below 1.46 (the derivation).",
+  "guide": [
+   "Apply log-softmax to a row of logits. What is the sum of the exponentials of the result?",
+   "What does a second log-softmax subtract from that row?",
+   "So which numbers change between the two files: the loss, the gradients, the weights?",
+   "Contrast with the doubled softmax row: what is the lowest loss it can reach?"
+  ]
+ },
+ "unexpected": {
+  "explain": "It depends on your script; the reference script gives a typical picture. Gradients never cleared is caught only by \"learns digits\" (80%): the model still learns, badly. A first layer frozen in `make_model` is caught by the gradient check, and also by \"can memorise\" and \"learns digits\" for a dense network. A summed loss is caught by \"loss at the start\" (587 instead of 2.30) and by the batch-size check, although training with Adam is almost unaffected (Adam divides each step by the size of the gradient). The two leaks (test split, label in the pixels) and the doubled log-softmax pass everything, and the doubled softmax passes on most seeds with Adam. The usual surprise: several mistakes are caught by a check about something else, or by none.",
+  "guide": [
+   "Compare your predictions with what each row gave, row by row.",
+   "For each surprise, which number in the checker's output gave it away?",
+   "Which rows passed everything? Was that what you predicted?"
+  ]
+ },
+ "least": {
+  "explain": "With Adam, the doubled softmax often costs least: it passes all seven checks on most seeds and reaches the required accuracy, but it is still a mistake, since probabilities are being treated as logits and the loss can never fall below about 1.46 however good the model is; early learning is also slower. With plain SGD the same mistake is caught by \"learns digits\" (75% after 600 updates), so pairs with different optimisers see different costs. The two leaks also pass everything and even raise the accuracy the checker prints: they cost nothing visible and are the worst mistakes, since the number they inflate is the one you would report. A mistake that costs little on one optimiser and one seed is still a mistake; what decides is whether it changes a number you rely on.",
+  "guide": [
+   "Which rows passed all seven checks?",
+   "Of those, which still printed a high accuracy on new digits?",
+   "Make the same mistake in a copy that uses another optimiser (`my_lab/digits_sgd.py`, if you made it), or ask someone who used one: what does the row give?",
+   "Is \"the model still learns\" the same as \"the code is correct\"? Think of what the doubled softmax does to the lowest possible loss."
+  ]
+ },
+ "never": {
+  "explain": "Whether the right thing is being measured. These checks test the code against its own data; they cannot see a wrong question: evaluating on the training data, tuning on the test set, or comparing with an under-trained baseline all pass every check. Nor can they prove the absence of a mistake, only find the ones they look for, on the draws they make.",
+  "guide": [
+   "Each check compares a number with a limit. Who chose the numbers to compare, and on what data?",
+   "Could the code be right and the experiment still answer the wrong question?",
+   "Think of the Indaba question below as one example."
+  ]
+ },
+ "indaba": {
+  "explain": "The printed test accuracy is too optimistic: the stopping point (the parameters kept) was chosen by the loss on the same test split, so the test set has been used to tune the model and is no longer an estimate of accuracy on new data. Fix: split the training data again, stop on the validation part, and use the test set once, at the end. On our digits the inflation is under a point, which is why no check can see it; careful authors make this slip.",
+  "guide": [
+   "Which data chose the parameters that were kept?",
+   "Which data then scored them?",
+   "If the same data both chooses and scores, which way does the error go?",
+   "Which split would you add, and what would each split be used for?"
+  ]
+ },
+ "same_symptoms": {
+  "explain": "A `FAIL` names a symptom, not a cause. With some networks the shifted labels and the learning rate a hundred times larger give identical numbers (for example 5 of 32 memorised and 10% on new digits): both leave a model that has learned nothing useful. To find the cause you have to test a guess (undo one change, print the labels next to the images, lower the learning rate) before you change code.",
+  "guide": [
+   "Which two rows gave you the same failed checks? Were the numbers close too?",
+   "Could you tell from the checker's output alone which mistake you had made?",
+   "What would you run to tell them apart?"
+  ]
+ },
+ "derivation": {
+  "steps": [
+   "`-log(1/10) = log 10` = 2.30.",
+   "The ten numbers are 1 and nine zeros. The softmax gives the right class `e / (e + 9)` = 0.232, and the loss is `-log 0.232` = 1.46. That is the floor: the inputs to the second softmax are probabilities and cannot be more extreme, so training cannot push the loss lower. A doubled softmax that ends near 1.5 is a model that has learned as much as it can."
+  ]
+ },
+ "closing": {
+  "answers": "cadcb"
+ },
+ "my_stopping_why": {
+  "explain": "The usual mistakes are saving `model.state_dict()` without a copy (those are the live tensors, so the 'best' weights are overwritten by every update and the last ones are returned), stopping one evaluation late or early, and evaluating on test digits. On seed 0 they change the accuracy on the 9,500 unused digits by less than half a point (the weights of the last round: 90.2% against 90.1%; one round late: 90.6%), less than the differences between seeds. A check that looks only at accuracy cannot find them; the checker finds them because it watches what `fit` does: every call to `held_out`, and every load of the test split.",
+  "guide": [
+   "Which check failed first, and what did its message say it observed?",
+   "Compare the accuracy on the unused digits before and after your fix. Is the change larger than between two seeds?",
+   "What does the checker see that the final accuracy does not?"
+  ]
+ },
+ "stop_report": {
+  "explain": "Mostly which 500 digits they are. With `--seed 0` the 500 digits are easy: a model stopped on the validation digits also scores 92.0% on them and 90.1% on the other 9,500. Over 12 cuts, stopping on the 500 test digits instead of on validation digits changed the number on those 500 by 0.0 points on average (between -1.4 and +1.1). Choosing the best of ten runs on them added 0.8 points on average over 8 cuts, and the kept run did no better on the unused digits (90.3% against 90.3% for a run chosen on validation digits). An accuracy on 500 digits is uncertain by about 1.3 points (the square root of 0.9 x 0.1 / 500). `--seed 1` gives another cut and shows how much the number moves with the digits alone. The practical should have stopped on a validation split taken from the training data, measured the test accuracy once at the end, on all 10,000 test digits, and reported the mean and spread over several seeds rather than the best run.",
+  "guide": [
+   "Is the accuracy on the digits it stopped on higher for the kept run only, or for every run?",
+   "A model that never saw these 500 digits during stopping: would it score higher on them too? Which run would tell you?",
+   "How uncertain is an accuracy measured on 500 digits?",
+   "Which split should choose, and which should score, and how often?"
+  ]
+ }
+}
